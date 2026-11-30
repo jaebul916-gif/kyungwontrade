@@ -504,8 +504,8 @@ a.row:hover .thumb img{transform:scale(1.05)}
   transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .3s}
 .cert-card:hover{transform:translateY(-4px);border-color:rgba(43,58,150,.32);box-shadow:0 28px 52px -36px rgba(18,20,27,.55)}
 .cert-card:focus-visible{outline:2px solid var(--indigo);outline-offset:3px}
-.cert-logo{display:grid;place-items:center;width:100%;aspect-ratio:4/3;background:var(--paper);border-radius:14px;padding:14px;overflow:hidden}
-.cert-logo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.cert-logo{display:block;width:100%;aspect-ratio:4/3;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cert-logo img{display:block;width:100%;height:100%;object-fit:contain;padding:16px;box-sizing:border-box}
 .cert-name{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:16px;padding:0 4px}
 .cert-name b{font-family:var(--f-display);font-size:19px;font-weight:800;letter-spacing:-.01em}
 .cert-name small{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft)}
@@ -517,7 +517,7 @@ a.row:hover .thumb img{transform:scale(1.05)}
 .cert-dlg[open]{animation:cdIn .42s cubic-bezier(.2,.8,.2,1)}
 @keyframes cdIn{from{opacity:0;transform:translateY(18px) scale(.98)}}
 .cert-dlg-in{position:relative;padding:clamp(22px,4vw,34px)}
-.cert-dlg .cert-logo{aspect-ratio:16/7;background:#fff;border:1px solid var(--line)}
+.cert-dlg .cert-logo{aspect-ratio:16/7}
 .cert-dlg h3{margin-top:22px;font-family:var(--f-display);font-size:clamp(21px,2.6vw,27px);font-weight:800;letter-spacing:-.02em}
 .cert-dlg .cert-sub{margin-top:5px;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);line-height:1.5}
 .cert-dlg .cert-dlg-text{margin-top:16px;font-size:15.5px;line-height:1.78;color:var(--ink-soft);max-width:none}
