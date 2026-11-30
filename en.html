@@ -261,13 +261,13 @@ header.site.scrolled{border-color:var(--line)}
 .contact{background:var(--ink);color:var(--paper);padding-block:clamp(80px,10vw,150px) 40px;overflow:hidden}
 .contact .eyebrow{color:color-mix(in srgb,var(--paper) 60%,transparent)}
 .contact h2{font-size:clamp(44px,8vw,130px);letter-spacing:-.045em;line-height:.95}
-.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);margin-top:56px}
+.loc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);margin-top:56px}
 .loc{min-width:0}
 .mapbox{border-radius:24px;overflow:hidden;position:relative;aspect-ratio:4/3;max-width:100%;background:#1b1e29}
 .mapbox iframe{width:100%;height:100%;border:0;display:block}
 .maplinks{position:absolute;right:12px;bottom:64px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .maplinks a{background:var(--paper);color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600}
-.loc h3{margin-top:24px;font-size:26px;padding-bottom:14px;border-bottom:1px solid color-mix(in srgb,var(--paper) 20%,transparent)}
+.loc h3{margin-top:24px;font-size:clamp(21px,1.9vw,26px);padding-bottom:14px;border-bottom:1px solid color-mix(in srgb,var(--paper) 20%,transparent)}
 .loc dl{display:grid;grid-template-columns:84px 1fr;margin:0}
 .loc dt,.loc dd{margin:0;padding-block:12px;border-bottom:1px solid color-mix(in srgb,var(--paper) 10%,transparent)}
 .loc dt{font-size:14px;color:color-mix(in srgb,var(--paper) 55%,transparent)}
@@ -284,6 +284,7 @@ footer.site .admin-link{margin-left:auto;align-self:flex-start;padding:4px 12px}
 .blk-h .admin-link{align-self:center;margin-bottom:6px;font-size:10px;padding:3px 10px}
 .f-logo{align-self:flex-start}
 .f-logo img{height:52px;width:auto;display:block}
+@media (min-width:861px) and (max-width:1100px){.loc-grid{gap:clamp(16px,2vw,28px)}.loc h3{font-size:21px}.loc dd{font-size:15px}.loc dl{grid-template-columns:70px 1fr}.maplinks a{font-size:12px;padding:6px 12px}}
 @media (max-width:860px){.loc-grid{grid-template-columns:1fr}}
 
 .cursor{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--indigo);pointer-events:none;z-index:100;transition:width .3s,height .3s,opacity .3s;opacity:0}
@@ -821,8 +822,8 @@ a.row:hover .thumb img{transform:scale(1.05)}
       <p class="lead">For product enquiries and sample requests, contact us below and our team will get back to you.</p>
       <div class="contact-card">
         <div class="bcard"><b>E-mail</b><a href="mailto:rachel@kyungwontrade.com">rachel@kyungwontrade.com</a></div>
-        <div class="bcard"><b>Seoul office</b><a href="tel:+8225326311">+82 2 532 6311</a></div>
-        <div class="bcard"><b>Iksan HQ, Domestic Factory</b><a href="tel:+82638353111">+82 63 835 3111</a></div>
+        <div class="bcard"><b>Seoul Office</b><a href="tel:+8225326311">+82 2 532 6311</a></div>
+        <div class="bcard"><b>HQ &amp; Domestic Factory (Iksan)</b><a href="tel:+82638353111">+82 63 835 3111</a></div>
       </div>
     </article>
   </div></div>
@@ -836,9 +837,9 @@ a.row:hover .thumb img{transform:scale(1.05)}
       <article class="loc">
         <div class="mapbox"><iframe class="gmap" src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EC%A4%91%EC%95%99%EB%A1%9C8%EA%B8%B8%20106&z=16&hl=en&output=embed"
             loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
-            title="Map of the Seoul office — 106 Seochojungang-ro 8-gil, Seocho-gu, Seoul"></iframe>
+            title="Map of Seoul Office — 106 Seochojungang-ro 8-gil, Seocho-gu, Seoul"></iframe>
           <div class="maplinks"><a href="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EC%A4%91%EC%95%99%EB%A1%9C8%EA%B8%B8%20106" target="_blank" rel="noopener">Google Maps ↗</a></div></div>
-        <h3>Seoul office</h3>
+        <h3>Seoul Office</h3>
         <dl>
           <dt>Address</dt><dd><span>5F Jungsan Bldg., 106 Seochojungang-ro 8-gil, Seocho-gu, Seoul</span><button class="copy" data-copy="5F Jungsan Bldg., 106 Seochojungang-ro 8-gil, Seocho-gu, Seoul">Copy</button></dd>
           <dt>Tel</dt><dd><span>+82 2 532 6311</span><button class="copy" data-copy="+82 2 532 6311">Copy</button></dd>
@@ -848,13 +849,23 @@ a.row:hover .thumb img{transform:scale(1.05)}
       <article class="loc">
         <div class="mapbox"><iframe class="gmap" src="https://maps.google.com/maps?q=%EC%A0%84%EB%9D%BC%EB%B6%81%EB%8F%84%20%EC%9D%B5%EC%82%B0%EC%8B%9C%20%EC%84%9D%EC%95%94%EB%A1%9C%2017%EA%B8%B8%20147&z=16&hl=en&output=embed"
             loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
-            title="Map of the Iksan head office and factory — 147 Seogam-ro 17-gil, Iksan-si, Jeollabuk-do"></iframe>
+            title="Map of HQ &amp; Domestic Factory (Iksan) — 147 Seogam-ro 17-gil, Iksan-si, Jeollabuk-do"></iframe>
           <div class="maplinks"><a href="https://www.google.com/maps/search/?api=1&query=%EC%A0%84%EB%9D%BC%EB%B6%81%EB%8F%84%20%EC%9D%B5%EC%82%B0%EC%8B%9C%20%EC%84%9D%EC%95%94%EB%A1%9C%2017%EA%B8%B8%20147" target="_blank" rel="noopener">Google Maps ↗</a></div></div>
-        <h3>Iksan HQ, Domestic Factory</h3>
+        <h3>HQ &amp; Domestic Factory (Iksan)</h3>
         <dl>
           <dt>Address</dt><dd><span>147 Seogam-ro 17-gil, Iksan-si, Jeollabuk-do</span><button class="copy" data-copy="147 Seogam-ro 17-gil, Iksan-si, Jeollabuk-do">Copy</button></dd>
           <dt>Tel</dt><dd><span>+82 63 835 3111</span><button class="copy" data-copy="+82 63 835 3111">Copy</button></dd>
           <dt>Fax</dt><dd><span>+82 63 835 4079</span></dd>
+        </dl>
+      </article>
+      <article class="loc">
+        <div class="mapbox"><iframe class="gmap" src="https://maps.google.com/maps?q=C%E1%BB%A5m%20c%C3%B4ng%20nghi%E1%BB%87p%20B%C3%A3i%20Ba%2C%20Ch%C3%AD%20Ti%C3%AAn%2C%20Thanh%20Ba%2C%20Ph%C3%BA%20Th%E1%BB%8D%2C%20Vietnam&z=15&hl=en&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+            title="Map of the Overseas Factory in Hanoi, Vietnam — Bai Ba Industrial Cluster, Chi Tien, Phu Tho"></iframe>
+          <div class="maplinks"><a href="https://www.google.com/maps/search/?api=1&query=C%E1%BB%A5m%20c%C3%B4ng%20nghi%E1%BB%87p%20B%C3%A3i%20Ba%2C%20Ch%C3%AD%20Ti%C3%AAn%2C%20Thanh%20Ba%2C%20Ph%C3%BA%20Th%E1%BB%8D%2C%20Vietnam" target="_blank" rel="noopener">Google Maps ↗</a></div></div>
+        <h3>Overseas Factory (Hanoi, Vietnam)</h3>
+        <dl>
+          <dt>Address</dt><dd><span>Lot CN14, Bai Ba Industrial Cluster, Chi Tien Commune, Phu Tho Province.</span><button class="copy" data-copy="Lot CN14, Bai Ba Industrial Cluster, Chi Tien Commune, Phu Tho Province.">Copy</button></dd>
         </dl>
       </article>
     </div>
