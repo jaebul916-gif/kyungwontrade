@@ -17,6 +17,7 @@
   --paper:#f3f4f6; --paper-2:#e6e8ee; --ink:#12141b; --ink-soft:#4a4f5e;
   --indigo:#2b3a96; --indigo-deep:#141c4f; --sky:#1f7fd1;
   --line:rgba(18,20,27,.12); --on-indigo:#eef0ff;
+  --charcoal:#191b22; --on-charcoal:#f4f5f7;
   --f-display:"Bricolage Grotesque","IBM Plex Sans KR",system-ui,sans-serif;
   --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -177,15 +178,15 @@ header.site.scrolled{border-color:var(--line)}
 @media (max-width:760px){.tri-grid{grid-template-columns:1fr}.vm:nth-child(n){margin-top:0}.tri svg.lines{display:none}.vm{flex-direction:row;align-items:center}.orb{width:110px}.vision-band{aspect-ratio:4/3}}
 
 /* ---------- 연혁 ---------- */
-.history{position:relative;background:var(--indigo-deep);color:var(--on-indigo);padding-block:clamp(80px,10vw,140px) 0;overflow:hidden}
-.history .eyebrow{color:color-mix(in srgb,var(--on-indigo) 70%,transparent)}
-.history .lead{color:color-mix(in srgb,var(--on-indigo) 78%,transparent);max-width:none}
-.h-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--indigo-deep)}
+.history{position:relative;background:var(--charcoal);color:var(--on-charcoal);padding-block:clamp(80px,10vw,140px) 0;overflow:hidden}
+.history .eyebrow{color:rgba(244,245,247,.7)}
+.history .lead{color:rgba(244,245,247,.74);max-width:none}
+.h-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--charcoal)}
 .h-bg-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
 .h-bg-slide.on{opacity:.22}
 .h-bg-slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%;filter:grayscale(100%) contrast(1.06) brightness(.95);transform:scale(1);transition:transform 7.5s ease-out}
 .h-bg-slide.on img{transform:scale(1.07)}
-.h-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,28,79,.62) 0%,rgba(20,28,79,.3) 38%,rgba(20,28,79,.4) 72%,rgba(20,28,79,.74) 100%),radial-gradient(115% 85% at 50% 42%,rgba(20,28,79,0) 0%,rgba(20,28,79,.36) 58%,rgba(20,28,79,.8) 100%)}
+.h-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(24,26,32,.62) 0%,rgba(24,26,32,.3) 38%,rgba(24,26,32,.4) 72%,rgba(24,26,32,.74) 100%),radial-gradient(115% 85% at 50% 42%,rgba(24,26,32,0) 0%,rgba(24,26,32,.36) 58%,rgba(24,26,32,.8) 100%)}
 .history>.wrap,.history .h-pin{position:relative;z-index:2}
 @media (prefers-reduced-motion:reduce){.h-bg-slide{transition:none}.h-bg-slide img{transition:none;transform:none}}
 .h-pin{overflow:hidden;margin-top:56px}
@@ -196,8 +197,8 @@ header.site.scrolled{border-color:var(--line)}
 .era-head .yr{position:relative;font-family:var(--f-display);font-style:italic;font-weight:800;font-size:clamp(48px,5vw,72px);line-height:1;letter-spacing:-.03em}
 .era-head .tt{position:relative;font-size:16px;margin-top:8px;opacity:.9}
 .events{list-style:none;margin:20px 0 0;padding:0}
-.events li{display:grid;grid-template-columns:86px 1fr;gap:12px;padding-block:14px;border-bottom:1px dashed rgba(238,240,255,.22);min-width:0}
-.events time{font-family:var(--f-mono);font-size:15px;color:#a9b3ff;font-variant-numeric:tabular-nums}
+.events li{display:grid;grid-template-columns:86px 1fr;gap:12px;padding-block:14px;border-bottom:1px dashed rgba(255,255,255,.12);min-width:0}
+.events time{font-family:var(--f-mono);font-size:15px;color:rgba(244,245,247,.74);font-variant-numeric:tabular-nums}
 .events span{font-size:15px;line-height:1.55}
 @media (max-width:760px){.h-track{width:auto;flex-direction:column}.era{width:100%}}
 
