@@ -264,7 +264,7 @@ header.site.scrolled{border-color:var(--line)}
 .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);margin-top:56px}
 .loc{min-width:0}
 .mapbox{border-radius:24px;overflow:hidden;position:relative;aspect-ratio:4/3;max-width:100%;background:#1b1e29}
-.mapbox canvas{width:100%;height:100%;display:block}
+.mapbox iframe{width:100%;height:100%;border:0;display:block}
 .maplinks{position:absolute;right:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .maplinks a{background:var(--paper);color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600}
 .loc h3{margin-top:24px;font-size:26px;padding-bottom:14px;border-bottom:1px solid color-mix(in srgb,var(--paper) 20%,transparent)}
@@ -834,8 +834,10 @@ a.row:hover .thumb img{transform:scale(1.05)}
     <h2 id="lo-t">Location</h2>
     <div class="loc-grid">
       <article class="loc">
-        <div class="mapbox"><canvas class="map" data-kind="seoul" aria-hidden="true"></canvas>
-          <div class="maplinks"><a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EC%A4%91%EC%95%99%EB%A1%9C8%EA%B8%B8%20106" target="_blank" rel="noopener">Kakao map ↗</a></div></div>
+        <div class="mapbox"><iframe class="gmap" src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EC%A4%91%EC%95%99%EB%A1%9C8%EA%B8%B8%20106&z=16&hl=en&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+            title="Map of the Seoul office — 106 Seochojungang-ro 8-gil, Seocho-gu, Seoul"></iframe>
+          <div class="maplinks"><a href="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EC%A4%91%EC%95%99%EB%A1%9C8%EA%B8%B8%20106" target="_blank" rel="noopener">Google Maps ↗</a></div></div>
         <h3>Seoul office</h3>
         <dl>
           <dt>Address</dt><dd><span>5F Jungsan Bldg., 106 Seochojungang-ro 8-gil, Seocho-gu, Seoul</span><button class="copy" data-copy="5F Jungsan Bldg., 106 Seochojungang-ro 8-gil, Seocho-gu, Seoul">Copy</button></dd>
@@ -844,8 +846,10 @@ a.row:hover .thumb img{transform:scale(1.05)}
         </dl>
       </article>
       <article class="loc">
-        <div class="mapbox"><canvas class="map" data-kind="iksan" aria-hidden="true"></canvas>
-          <div class="maplinks"><a href="https://map.kakao.com/?q=%EC%A0%84%EB%9D%BC%EB%B6%81%EB%8F%84%20%EC%9D%B5%EC%82%B0%EC%8B%9C%20%EC%84%9D%EC%95%94%EB%A1%9C%2017%EA%B8%B8%20147" target="_blank" rel="noopener">Kakao map ↗</a></div></div>
+        <div class="mapbox"><iframe class="gmap" src="https://maps.google.com/maps?q=%EC%A0%84%EB%9D%BC%EB%B6%81%EB%8F%84%20%EC%9D%B5%EC%82%B0%EC%8B%9C%20%EC%84%9D%EC%95%94%EB%A1%9C%2017%EA%B8%B8%20147&z=16&hl=en&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+            title="Map of the Iksan head office and factory — 147 Seokam-ro 17-gil, Iksan, Jeollabuk-do"></iframe>
+          <div class="maplinks"><a href="https://www.google.com/maps/search/?api=1&query=%EC%A0%84%EB%9D%BC%EB%B6%81%EB%8F%84%20%EC%9D%B5%EC%82%B0%EC%8B%9C%20%EC%84%9D%EC%95%94%EB%A1%9C%2017%EA%B8%B8%20147" target="_blank" rel="noopener">Google Maps ↗</a></div></div>
         <h3>Iksan HQ, Domestic Factory</h3>
         <dl>
           <dt>Address</dt><dd><span>147 Seogam-ro 17-gil, Iksan-si, Jeollabuk-do</span><button class="copy" data-copy="147 Seogam-ro 17-gil, Iksan-si, Jeollabuk-do">Copy</button></dd>
@@ -980,23 +984,13 @@ function drawSunset(t){const{x,w,h}=SS;const g=x.createLinearGradient(0,0,0,h);g
  const sx=w*.55,sy=h*.62;const rg=x.createRadialGradient(sx,sy,0,sx,sy,h*.5);rg.addColorStop(0,'rgba(255,236,190,.95)');rg.addColorStop(.15,'rgba(255,200,130,.5)');rg.addColorStop(1,'rgba(255,180,120,0)');x.fillStyle=rg;x.fillRect(0,0,w,h);
  for(let i=0;i<18;i++){const y=sy+4+i*i*.9;x.strokeStyle=`rgba(255,210,150,${.35-i*.018})`;x.lineWidth=1;x.beginPath();const ww=(60+i*14)*(1+Math.sin(t*.002+i)*.1);x.moveTo(sx-ww,y);x.lineTo(sx+ww,y);x.stroke()}
  parts.forEach(p=>{const yy=(p.y*h*.62-(t*.01*p.s)%(h*.62)+h*.62)%(h*.62);x.fillStyle=`rgba(255,240,210,${.25+p.r*.2})`;x.beginPath();x.arc(p.x*w+Math.sin(t*.001+p.y*10)*6,yy,p.r,0,7);x.fill()})}
-const maps=[...document.querySelectorAll('canvas.map')];let MP=[];
-function drawMap(m,t){const{x,w,h}=m.F;const seoul=m.c.dataset.kind==='seoul';x.fillStyle='#1b1e29';x.fillRect(0,0,w,h);
- x.strokeStyle='rgba(243,244,246,.06)';x.lineWidth=1;const step=seoul?18:30;for(let i=0;i<w;i+=step){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.stroke()}for(let j=0;j<h;j+=step){x.beginPath();x.moveTo(0,j);x.lineTo(w,j);x.stroke()}
- x.lineCap='round';
- if(seoul){x.strokeStyle='rgba(243,244,246,.22)';x.lineWidth=10;x.beginPath();x.moveTo(0,h*.72);x.lineTo(w,h*.38);x.stroke();x.strokeStyle='rgba(231,160,80,.45)';x.lineWidth=14;x.beginPath();x.moveTo(w*.78,0);x.lineTo(w*.95,h);x.stroke();x.strokeStyle='rgba(243,244,246,.14)';x.lineWidth=3;for(let k=0;k<6;k++){x.beginPath();x.moveTo(w*(.05+k*.12),0);x.lineTo(w*(.12+k*.1),h);x.stroke()}}
- else{x.strokeStyle='rgba(243,244,246,.22)';x.lineWidth=12;x.beginPath();x.moveTo(0,h*.6);x.bezierCurveTo(w*.3,h*.35,w*.6,h*.2,w,h*.1);x.stroke();x.lineWidth=6;x.beginPath();x.moveTo(w*.5,h*.28);x.lineTo(w,h*.95);x.stroke();x.fillStyle='rgba(90,160,110,.18)';x.beginPath();x.ellipse(w*.28,h*.72,w*.18,h*.2,0,0,7);x.fill()}
- const px=w*(seoul?.42:.55),py=h*(seoul?.52:.38),pulse=(t*.001)%1;
- x.strokeStyle=`rgba(125,140,255,${1-pulse})`;x.lineWidth=2;x.beginPath();x.arc(px,py,8+pulse*44,0,7);x.stroke();
- x.fillStyle='#7d8cff';x.beginPath();x.arc(px,py,8,0,7);x.fill();
- x.fillStyle='#f3f4f6';x.font='600 15px "IBM Plex Sans KR",sans-serif';const lb=seoul?'Seoul office':'Iksan HQ, Domestic Factory';const lw=x.measureText(lb).width;const rt=px+16+lw<w-6;x.textAlign=rt?'left':'right';x.fillText(lb,rt?px+16:px-16,py+5);x.textAlign='left';}
 const eraCvs=[...document.querySelectorAll('.era-head canvas')];
 function drawTri(){const tri=$('#tri'),p=$('#triPath');const tr=tri.getBoundingClientRect();const o=[...tri.querySelectorAll('.orb')].map(o=>{const r=o.getBoundingClientRect();return[r.left-tr.left+r.width/2,r.top-tr.top+r.height/2]});p.setAttribute('d',`M${o[0]} L${o[1]} L${o[2]} Z`)}
-function sizeAll(){K=fit(knit);SS=sunset?fit(sunset):null;MP=maps.map(c=>({c,F:fit(c)}));eraCvs.forEach(drawEra);drawTri()}
+function sizeAll(){K=fit(knit);SS=sunset?fit(sunset):null;eraCvs.forEach(drawEra);drawTri()}
 const vis=new Map(),io=new IntersectionObserver(es=>es.forEach(e=>vis.set(e.target,e.isIntersecting)));
-[knit,...(sunset?[sunset]:[]),...maps].forEach(c=>{vis.set(c,true);io.observe(c)});
+[knit,...(sunset?[sunset]:[])].forEach(c=>{vis.set(c,true);io.observe(c)});
 const vband=$('#shipvid');if(vband){const vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const p=vband.play();if(p&&p.catch)p.catch(()=>{})}else vband.pause()}),{threshold:.05});vio.observe(vband)}
-function frame(t){if(vis.get(knit))drawKnit(t);if(sunset&&vis.get(sunset))drawSunset(t);MP.forEach(m=>{if(vis.get(m.c))drawMap(m,t)});if(!reduce)requestAnimationFrame(frame)}
+function frame(t){if(vis.get(knit))drawKnit(t);if(sunset&&vis.get(sunset))drawSunset(t);if(!reduce)requestAnimationFrame(frame)}
 sizeAll();requestAnimationFrame(frame);
 addEventListener('resize',()=>{sizeAll();if(reduce)frame(0)});
 if(document.fonts)document.fonts.ready.then(()=>{sizeAll();if(reduce)frame(0)});
