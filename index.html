@@ -192,33 +192,14 @@ header.site.scrolled{border-color:var(--line)}
 .h-pin{overflow:hidden;margin-top:56px}
 .h-track{display:flex;gap:clamp(20px,3vw,40px);padding-left:var(--gut);padding-right:var(--gut-r);padding-bottom:clamp(60px,8vw,120px);width:max-content;align-items:flex-start}
 .era{width:min(82vw,420px);flex:none}
-/* 다크 글래스 + 메탈릭 테두리: 뒤쪽 차콜·흑백 공장 사진이 은은하게 투과된다 */
-.era-head{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/10;max-width:100%;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px 22px;
- background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
- -webkit-backdrop-filter:blur(14px) saturate(112%);backdrop-filter:blur(14px) saturate(112%);
- border:1px solid rgba(255,255,255,.15);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 18px 40px rgba(0,0,0,.35);
- transition:border-color .45s ease,box-shadow .45s ease,background .45s ease}
-.era-head::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;
- background:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 26%,rgba(12,13,17,.04) 56%,rgba(12,13,17,.34) 100%)}
-.era-head::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;
- background:linear-gradient(112deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 62%,rgba(255,255,255,.055) 100%);
- opacity:.55;transition:opacity .5s ease}
-.era-head:hover{border-color:rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 22px 48px rgba(0,0,0,.42)}
-.era-head:hover::after{opacity:1}
-.era-head canvas{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
-.era-top{position:relative;z-index:2;display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:11px;line-height:1;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,245,247,.6)}
-.era-no{font-weight:500;color:rgba(255,255,255,.9);font-variant-numeric:tabular-nums}
-.era-rule{flex:0 0 auto;width:36px;height:1px;background:linear-gradient(90deg,rgba(150,163,255,.6),rgba(255,255,255,.14))}
-.era-tag{color:rgba(244,245,247,.62)}
-.era-bot{position:relative;z-index:2}
-.era-head .yr{position:relative;font-family:var(--f-display);font-style:italic;font-weight:800;font-size:clamp(48px,5vw,72px);line-height:1;letter-spacing:-.03em;color:#f7f8fa;
- background:linear-gradient(172deg,#ffffff 0%,#eef1f6 36%,#b7bfcd 72%,#f1f4f9 100%);
- -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
- filter:drop-shadow(0 6px 16px rgba(0,0,0,.42))}
-@supports not ((-webkit-background-clip:text) or (background-clip:text)){.era-head .yr{background:none;color:#f7f8fa;-webkit-text-fill-color:#f7f8fa;filter:none}}
-.era-head .tt{position:relative;font-size:15px;margin-top:7px;letter-spacing:.01em;color:rgba(244,245,247,.8)}
-@media (prefers-reduced-motion:reduce){.era-head,.era-head::after{transition:none}}
+/* 클래식 에디토리얼: 박스 없이 굵은 가로선 + 큰 연도 타이포 */
+.era-head{position:relative;display:flex;flex-direction:column;padding:20px 0 22px;border-top:2px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.16)}
+.era-top{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:11px;line-height:1;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,245,247,.6)}
+.era-no{color:rgba(255,255,255,.82);font-variant-numeric:tabular-nums}
+.era-rule{flex:0 0 auto;width:30px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.42),rgba(255,255,255,.1))}
+.era-tag{color:rgba(244,245,247,.55)}
+.era-head .yr{margin-top:14px;font-family:var(--f-display);font-style:italic;font-weight:800;font-size:clamp(52px,5.6vw,76px);line-height:.94;letter-spacing:-.035em;color:#f7f8fa}
+.era-head .tt{margin-top:10px;font-size:15px;letter-spacing:.01em;color:rgba(244,245,247,.74)}
 .events{list-style:none;margin:20px 0 0;padding:0}
 .events li{display:grid;grid-template-columns:86px 1fr;gap:12px;padding-block:14px;border-bottom:1px dashed rgba(255,255,255,.12);min-width:0}
 .events time{font-family:var(--f-mono);font-size:15px;color:rgba(244,245,247,.74);font-variant-numeric:tabular-nums}
@@ -1144,23 +1125,7 @@ const eras=[
  {y:"2020’s",t:'새로운 발걸음',g:'GLOBAL',e:[['2020.01','자체 브랜드 (K.LAVA) 런칭'],['2020.03','내수 사업 확대 및 신규 바이어 창출'],['2021.05','베트남 생산법인 경원비나(KYUNGWON VINA) 설립'],['2023.02','자체 브랜드 Alldaysocks 런칭'],['2024.07','친환경 섬유 원사 제조용 조성물 관련 특허 등록'],['2025.12','INNO-BIZ 취득'],['2026.04','인체 무독성 난연성 리사이클 폴리에스터 원사 관련 특허 등록']]},
 ];
 const track=$('#htrack');
-track.innerHTML=eras.map((r,i)=>`<article class="era"><div class="era-head"><canvas data-i="${i}" aria-hidden="true"></canvas><div class="era-top"><span class="era-no">${String(i+1).padStart(2,'0')}</span><span class="era-rule" aria-hidden="true"></span><span class="era-tag">${r.g}</span></div><div class="era-bot"><div class="yr">${r.y}</div><div class="tt">${r.t}</div></div></div><ol class="events">${r.e.map(e=>`<li><time>${e[0]}</time><span>${e[1]}</span></li>`).join('')}</ol></article>`).join('');
-function drawEra(cv){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(r.width<2||r.height<2)return;
- cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);
- const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,r.width,r.height);
- const w=r.width,h=r.height,I=+cv.dataset.i||0,n=16+I*2;
- x.lineCap='round';
- for(let k=0;k<n;k++){const p=(k+.5)/n;
-  x.lineWidth=.7+(k%4)*.22;
-  x.strokeStyle=`rgba(255,255,255,${(.09+((k*5)%5)*.014).toFixed(3)})`;
-  x.beginPath();
-  for(let px=0;px<=w;px+=7){const y=h*.1+p*h*.76+Math.sin(px*.013+k*.85+I*1.4)*6.5*(1+I*.16)+Math.sin(px*.0032+k*.5)*3.4;px?x.lineTo(px,y):x.moveTo(px,y)}
-  x.stroke()}
- x.lineWidth=.7;
- for(let k=0;k<4+I;k++){const p=(k+.6)/(5+I);x.strokeStyle=`rgba(255,255,255,${(.05+((k*3)%3)*.012).toFixed(3)})`;x.beginPath();
-  for(let py=0;py<=h;py+=8){const px=w*p+Math.sin(py*.012+k*1.1)*5;py?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
- const sg=x.createRadialGradient(w*.24,0,0,w*.24,0,Math.max(w,h)*.9);sg.addColorStop(0,'rgba(255,255,255,.09)');sg.addColorStop(1,'rgba(255,255,255,0)');
- x.fillStyle=sg;x.fillRect(0,0,w,h);}
+track.innerHTML=eras.map((r,i)=>`<article class="era"><div class="era-head"><div class="era-top"><span class="era-no">${String(i+1).padStart(2,'0')}</span><span class="era-rule" aria-hidden="true"></span><span class="era-tag">${r.g}</span></div><div class="yr">${r.y}</div><div class="tt">${r.t}</div></div><ol class="events">${r.e.map(e=>`<li><time>${e[0]}</time><span>${e[1]}</span></li>`).join('')}</ol></article>`).join('');
 
 /* 연혁: 은은한 흑백 사진 슬라이드 배경 */
 (function(){
@@ -1250,9 +1215,8 @@ function drawSunset(t){const{x,w,h}=SS;const g=x.createLinearGradient(0,0,0,h);g
  const sx=w*.55,sy=h*.62;const rg=x.createRadialGradient(sx,sy,0,sx,sy,h*.5);rg.addColorStop(0,'rgba(255,236,190,.95)');rg.addColorStop(.15,'rgba(255,200,130,.5)');rg.addColorStop(1,'rgba(255,180,120,0)');x.fillStyle=rg;x.fillRect(0,0,w,h);
  for(let i=0;i<18;i++){const y=sy+4+i*i*.9;x.strokeStyle=`rgba(255,210,150,${.35-i*.018})`;x.lineWidth=1;x.beginPath();const ww=(60+i*14)*(1+Math.sin(t*.002+i)*.1);x.moveTo(sx-ww,y);x.lineTo(sx+ww,y);x.stroke()}
  parts.forEach(p=>{const yy=(p.y*h*.62-(t*.01*p.s)%(h*.62)+h*.62)%(h*.62);x.fillStyle=`rgba(255,240,210,${.25+p.r*.2})`;x.beginPath();x.arc(p.x*w+Math.sin(t*.001+p.y*10)*6,yy,p.r,0,7);x.fill()})}
-const eraCvs=[...document.querySelectorAll('.era-head canvas')];
 function drawTri(){const tri=$('#tri'),p=$('#triPath');const tr=tri.getBoundingClientRect();const o=[...tri.querySelectorAll('.orb')].map(o=>{const r=o.getBoundingClientRect();return[r.left-tr.left+r.width/2,r.top-tr.top+r.height/2]});p.setAttribute('d',`M${o[0]} L${o[1]} L${o[2]} Z`)}
-function sizeAll(){K=fit(knit);SS=sunset?fit(sunset):null;eraCvs.forEach(drawEra);drawTri()}
+function sizeAll(){K=fit(knit);SS=sunset?fit(sunset):null;drawTri()}
 const vis=new Map(),io=new IntersectionObserver(es=>es.forEach(e=>vis.set(e.target,e.isIntersecting)));
 [knit,...(sunset?[sunset]:[])].forEach(c=>{vis.set(c,true);io.observe(c)});
 const vband=$('#shipvid');if(vband){const vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const p=vband.play();if(p&&p.catch)p.catch(()=>{})}else vband.pause()}),{threshold:.05});vio.observe(vband)}
