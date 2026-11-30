@@ -66,9 +66,9 @@ header.site.scrolled{border-color:var(--line)}
 .subnav{position:sticky;top:calc(68px + env(safe-area-inset-top,0px));z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
 .subnav ul{display:flex;gap:4px;list-style:none;margin:0;padding:10px 0;overflow-x:auto;scrollbar-width:none}
 .subnav ul::-webkit-scrollbar{display:none}
-.subnav a{display:block;white-space:nowrap;padding:6px 14px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;color:var(--ink-soft);transition:background .25s,color .25s}
+.subnav a{display:block;white-space:nowrap;padding:6px 14px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:-.01em;color:var(--ink-soft);transition:background .25s,color .25s}
 .subnav a:hover{color:var(--ink)}
-.subnav a.on{background:var(--indigo);color:#fff}
+.subnav a.on{background:var(--indigo);color:#fff;font-weight:700}
 .subnav{transition:transform .4s cubic-bezier(.7,0,.2,1)}
 .subnav.away{transform:translateY(-120%);pointer-events:none;opacity:0}
 .subnav{transition:transform .4s cubic-bezier(.7,0,.2,1),opacity .3s}
@@ -192,10 +192,33 @@ header.site.scrolled{border-color:var(--line)}
 .h-pin{overflow:hidden;margin-top:56px}
 .h-track{display:flex;gap:clamp(20px,3vw,40px);padding-left:var(--gut);padding-right:var(--gut-r);padding-bottom:clamp(60px,8vw,120px);width:max-content;align-items:flex-start}
 .era{width:min(82vw,420px);flex:none}
-.era-head{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/10;max-width:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
-.era-head canvas{position:absolute;inset:0;width:100%;height:100%}
-.era-head .yr{position:relative;font-family:var(--f-display);font-style:italic;font-weight:800;font-size:clamp(48px,5vw,72px);line-height:1;letter-spacing:-.03em}
-.era-head .tt{position:relative;font-size:16px;margin-top:8px;opacity:.9}
+/* 다크 글래스 + 메탈릭 테두리: 뒤쪽 차콜·흑백 공장 사진이 은은하게 투과된다 */
+.era-head{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/10;max-width:100%;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px 22px;
+ background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+ -webkit-backdrop-filter:blur(14px) saturate(112%);backdrop-filter:blur(14px) saturate(112%);
+ border:1px solid rgba(255,255,255,.15);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 18px 40px rgba(0,0,0,.35);
+ transition:border-color .45s ease,box-shadow .45s ease,background .45s ease}
+.era-head::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 26%,rgba(12,13,17,.04) 56%,rgba(12,13,17,.34) 100%)}
+.era-head::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(112deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 62%,rgba(255,255,255,.055) 100%);
+ opacity:.55;transition:opacity .5s ease}
+.era-head:hover{border-color:rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 22px 48px rgba(0,0,0,.42)}
+.era-head:hover::after{opacity:1}
+.era-head canvas{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
+.era-top{position:relative;z-index:2;display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:11px;line-height:1;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,245,247,.6)}
+.era-no{font-weight:500;color:rgba(255,255,255,.9);font-variant-numeric:tabular-nums}
+.era-rule{flex:0 0 auto;width:36px;height:1px;background:linear-gradient(90deg,rgba(150,163,255,.6),rgba(255,255,255,.14))}
+.era-tag{color:rgba(244,245,247,.62)}
+.era-bot{position:relative;z-index:2}
+.era-head .yr{position:relative;font-family:var(--f-display);font-style:italic;font-weight:800;font-size:clamp(48px,5vw,72px);line-height:1;letter-spacing:-.03em;color:#f7f8fa;
+ background:linear-gradient(172deg,#ffffff 0%,#eef1f6 36%,#b7bfcd 72%,#f1f4f9 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 6px 16px rgba(0,0,0,.42))}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){.era-head .yr{background:none;color:#f7f8fa;-webkit-text-fill-color:#f7f8fa;filter:none}}
+.era-head .tt{position:relative;font-size:15px;margin-top:7px;letter-spacing:.01em;color:rgba(244,245,247,.8)}
+@media (prefers-reduced-motion:reduce){.era-head,.era-head::after{transition:none}}
 .events{list-style:none;margin:20px 0 0;padding:0}
 .events li{display:grid;grid-template-columns:86px 1fr;gap:12px;padding-block:14px;border-bottom:1px dashed rgba(255,255,255,.12);min-width:0}
 .events time{font-family:var(--f-mono);font-size:15px;color:rgba(244,245,247,.74);font-variant-numeric:tabular-nums}
@@ -225,8 +248,8 @@ header.site.scrolled{border-color:var(--line)}
 /* ---------- FACTORY 국내공장 ---------- */
 .factory{padding-block:clamp(80px,10vw,150px);background:var(--paper)}
 .factory .subnav-f{display:flex;gap:6px;margin-top:4px}
-.factory .subnav-f a,.factory .subnav-f span{padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--line)}
-.factory .subnav-f .on{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.factory .subnav-f a,.factory .subnav-f span{padding:6px 14px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:-.01em;text-decoration:none;border:1px solid var(--line)}
+.factory .subnav-f .on{background:var(--indigo);color:#fff;border-color:var(--indigo);font-weight:700}
 .factory .lead{margin-top:24px}
 .gallery{position:relative;margin-top:48px}
 .g-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:28px}
@@ -337,7 +360,7 @@ footer.site .admin-link{margin-left:auto;align-self:flex-start;padding:4px 12px}
 .sec{padding-block:clamp(80px,10vw,150px)}
 .sec > .wrap > .wrap-inner > .lead{margin-top:24px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:32px}
-.chips a{padding:7px 15px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--line);color:inherit;transition:background .25s,color .25s,border-color .25s}
+.chips a{padding:7px 15px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:-.01em;text-decoration:none;border:1px solid var(--line);color:inherit;transition:background .25s,color .25s,border-color .25s}
 .chips a:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .blk{margin-top:clamp(56px,7vw,96px);scroll-margin-top:120px}
 .blk-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--ink)}
@@ -1115,18 +1138,29 @@ addEventListener('pointerdown',e=>{if(orgList.classList.contains('focus')&&!e.ta
 
 /* 연혁 (원본 그대로) */
 const eras=[
- {y:"1990`s",t:'설립 및 기반 구축',h:[205,40],e:[['1995.07','경원무역상사 설립'],['1999.08','익산 제2산업단지 확장 이전'],['1999.11','1백만불 수출의 탑 수상']]},
- {y:"2000`s",t:'도전과 혁신',h:[215,60],e:[['2000.04','주식회사 경원상사로 법인 설립'],['2003.11','3백만불 수출의 탑 수상'],['2004.11','ISO 9001 품질경영시스템인증 취득'],['2005.01','ISO 14001 환경인증시스템인증 취득']]},
- {y:"2010`s",t:'안정된 성장',h:[228,45],e:[['2010.03','클린사업장 인정'],['2010.09','연구개발 전담부서 인정'],['2010.12','INNO-BIZ 취득'],['2011.07','환경마크인증서 취득'],['2015.12','5백만불 수출의 탑 수상'],['2017.06','한지양말 제조 관련 특허 등록'],['2017.10','강소 중소기업 인증 획득']]},
- {y:"2020`s",t:'새로운 발걸음',h:[30,55],e:[['2020.01','자체 브랜드 (K.LAVA) 런칭'],['2020.03','내수 사업 확대 및 신규 바이어 창출'],['2021.05','베트남 생산법인 경원비나(KYUNGWON VINA) 설립'],['2023.02','자체 브랜드 Alldaysocks 런칭'],['2024.07','친환경 섬유 원사 제조용 조성물 관련 특허 등록'],['2025.12','INNO-BIZ 취득'],['2026.04','인체 무독성 난연성 리사이클 폴리에스터 원사 관련 특허 등록']]},
+ {y:"1990’s",t:'설립 및 기반 구축',g:'FOUNDING',e:[['1995.07','경원무역상사 설립'],['1999.08','익산 제2산업단지 확장 이전'],['1999.11','1백만불 수출의 탑 수상']]},
+ {y:"2000’s",t:'도전과 혁신',g:'INNOVATION',e:[['2000.04','주식회사 경원상사로 법인 설립'],['2003.11','3백만불 수출의 탑 수상'],['2004.11','ISO 9001 품질경영시스템인증 취득'],['2005.01','ISO 14001 환경인증시스템인증 취득']]},
+ {y:"2010’s",t:'안정된 성장',g:'GROWTH',e:[['2010.03','클린사업장 인정'],['2010.09','연구개발 전담부서 인정'],['2010.12','INNO-BIZ 취득'],['2011.07','환경마크인증서 취득'],['2015.12','5백만불 수출의 탑 수상'],['2017.06','한지양말 제조 관련 특허 등록'],['2017.10','강소 중소기업 인증 획득']]},
+ {y:"2020’s",t:'새로운 발걸음',g:'GLOBAL',e:[['2020.01','자체 브랜드 (K.LAVA) 런칭'],['2020.03','내수 사업 확대 및 신규 바이어 창출'],['2021.05','베트남 생산법인 경원비나(KYUNGWON VINA) 설립'],['2023.02','자체 브랜드 Alldaysocks 런칭'],['2024.07','친환경 섬유 원사 제조용 조성물 관련 특허 등록'],['2025.12','INNO-BIZ 취득'],['2026.04','인체 무독성 난연성 리사이클 폴리에스터 원사 관련 특허 등록']]},
 ];
 const track=$('#htrack');
-track.innerHTML=eras.map((r,i)=>`<article class="era"><div class="era-head"><canvas data-h="${r.h[0]}" data-s="${r.h[1]}" data-i="${i}" aria-hidden="true"></canvas><div class="yr">${r.y}</div><div class="tt">${r.t}</div></div><ol class="events">${r.e.map(e=>`<li><time>${e[0]}</time><span>${e[1]}</span></li>`).join('')}</ol></article>`).join('');
-function drawEra(cv){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=r.width*d;cv.height=r.height*d;const x=cv.getContext('2d');x.scale(d,d);
- const w=r.width,h=r.height,H=+cv.dataset.h,S=+cv.dataset.s,I=+cv.dataset.i,n=26+I*8;
- const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,`hsl(${H} ${S}% 22%)`);g.addColorStop(1,`hsl(${(H+30)%360} ${S}% 40%)`);x.fillStyle=g;x.fillRect(0,0,w,h);
- x.lineWidth=1.2;for(let k=0;k<n;k++){x.strokeStyle=`hsla(${(H+k*3)%360} 80% 80% / ${.08+.012*k})`;x.beginPath();for(let t=0;t<=w;t+=8){const y=h*.15+k*(h*.7/n)+Math.sin(t*.02+k*.4+I)*10*(1+I*.3);t?x.lineTo(t,y):x.moveTo(t,y)}x.stroke()}
- x.fillStyle='rgba(0,0,0,.25)';x.fillRect(0,h*.55,w,h*.45);}
+track.innerHTML=eras.map((r,i)=>`<article class="era"><div class="era-head"><canvas data-i="${i}" aria-hidden="true"></canvas><div class="era-top"><span class="era-no">${String(i+1).padStart(2,'0')}</span><span class="era-rule" aria-hidden="true"></span><span class="era-tag">${r.g}</span></div><div class="era-bot"><div class="yr">${r.y}</div><div class="tt">${r.t}</div></div></div><ol class="events">${r.e.map(e=>`<li><time>${e[0]}</time><span>${e[1]}</span></li>`).join('')}</ol></article>`).join('');
+function drawEra(cv){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(r.width<2||r.height<2)return;
+ cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);
+ const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,r.width,r.height);
+ const w=r.width,h=r.height,I=+cv.dataset.i||0,n=16+I*2;
+ x.lineCap='round';
+ for(let k=0;k<n;k++){const p=(k+.5)/n;
+  x.lineWidth=.7+(k%4)*.22;
+  x.strokeStyle=`rgba(255,255,255,${(.09+((k*5)%5)*.014).toFixed(3)})`;
+  x.beginPath();
+  for(let px=0;px<=w;px+=7){const y=h*.1+p*h*.76+Math.sin(px*.013+k*.85+I*1.4)*6.5*(1+I*.16)+Math.sin(px*.0032+k*.5)*3.4;px?x.lineTo(px,y):x.moveTo(px,y)}
+  x.stroke()}
+ x.lineWidth=.7;
+ for(let k=0;k<4+I;k++){const p=(k+.6)/(5+I);x.strokeStyle=`rgba(255,255,255,${(.05+((k*3)%3)*.012).toFixed(3)})`;x.beginPath();
+  for(let py=0;py<=h;py+=8){const px=w*p+Math.sin(py*.012+k*1.1)*5;py?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
+ const sg=x.createRadialGradient(w*.24,0,0,w*.24,0,Math.max(w,h)*.9);sg.addColorStop(0,'rgba(255,255,255,.09)');sg.addColorStop(1,'rgba(255,255,255,0)');
+ x.fillStyle=sg;x.fillRect(0,0,w,h);}
 
 /* 연혁: 은은한 흑백 사진 슬라이드 배경 */
 (function(){
