@@ -277,14 +277,17 @@ header.site.scrolled{border-color:var(--line)}
 .copy{background:none;border:1px solid color-mix(in srgb,var(--paper) 30%,transparent);color:var(--paper);border-radius:999px;padding:4px 12px;font:inherit;font-size:12px;cursor:pointer}
 .loc dd .copy{margin-left:auto}
 .copy:hover{background:var(--paper);color:var(--ink)}
-/* 국내·해외 탭 */
+/* 국내·해외 바로가기 + 그룹 */
 .lo-tabs{display:inline-flex;gap:4px;margin-top:clamp(22px,3vw,34px);padding:5px;border-radius:999px;border:1px solid color-mix(in srgb,var(--paper) 22%,transparent);background:color-mix(in srgb,var(--paper) 6%,transparent);max-width:100%}
-.lo-tab{appearance:none;-webkit-appearance:none;font:inherit;font-size:15px;font-weight:600;letter-spacing:-.01em;color:color-mix(in srgb,var(--paper) 75%,transparent);background:none;border:1px solid transparent;border-radius:999px;padding:9px 26px;cursor:pointer;white-space:nowrap;transition:background .25s ease,color .25s ease,border-color .25s ease}
+.lo-tab{display:inline-block;text-decoration:none;font:inherit;font-size:15px;font-weight:600;letter-spacing:-.01em;color:color-mix(in srgb,var(--paper) 75%,transparent);background:none;border:1px solid transparent;border-radius:999px;padding:9px 26px;cursor:pointer;white-space:nowrap;transition:background .25s ease,color .25s ease,border-color .25s ease}
 .lo-tab:hover{color:var(--paper);background:color-mix(in srgb,var(--paper) 12%,transparent)}
-.lo-tab[aria-selected="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.lo-tab[aria-current="true"],.lo-tab[aria-current="true"]:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .lo-tab:focus-visible{outline:2px solid color-mix(in srgb,var(--paper) 70%,transparent);outline-offset:2px}
-.lo-panel[hidden]{display:none}
-.lo-panel>.loc-grid{margin-top:clamp(28px,3.4vw,44px)}
+.lo-group{scroll-margin-top:140px;margin-top:clamp(52px,6.5vw,92px);padding-top:clamp(26px,3.2vw,44px);border-top:1px solid color-mix(in srgb,var(--paper) 14%,transparent)}
+.lo-group--first{margin-top:clamp(24px,3vw,38px);padding-top:0;border-top:0}
+.lo-group-h{display:flex;align-items:center;gap:14px;margin:0;font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--paper) 62%,transparent)}
+.lo-group-h::after{content:"";flex:1 1 auto;height:1px;background:color-mix(in srgb,var(--paper) 14%,transparent)}
+.lo-group>.loc-grid{margin-top:clamp(20px,2.6vw,30px)}
 footer.site{margin-top:90px;display:flex;gap:32px;flex-wrap:wrap;font-size:13px;line-height:1.9;color:color-mix(in srgb,var(--paper) 55%,transparent);border-top:1px solid color-mix(in srgb,var(--paper) 16%,transparent);padding-top:28px}
 footer.site p{max-width:none}
 /* 허용 IP에서만 보이는 관리자 버튼 (js/admin-link.js) */
@@ -856,11 +859,12 @@ a.row:hover .thumb img{transform:scale(1.05)}
 <section class="contact" id="location" aria-labelledby="lo-t">
   <div class="wrap"><div class="wrap-inner">
     <h2 id="lo-t">찾아오시는 길</h2>
-    <div class="lo-tabs" role="tablist" aria-label="지점 구분">
-      <button class="lo-tab" type="button" role="tab" id="lo-tab-dom" aria-controls="lo-dom" aria-selected="true" tabindex="0">국내</button>
-      <button class="lo-tab" type="button" role="tab" id="lo-tab-ovs" aria-controls="lo-ovs" aria-selected="false" tabindex="-1">해외</button>
-    </div>
-    <div class="lo-panel" id="lo-dom" role="tabpanel" aria-labelledby="lo-tab-dom">
+    <nav class="lo-tabs" aria-label="지점 바로가기">
+      <a class="lo-tab" href="#loc-domestic" aria-current="true">국내</a>
+      <a class="lo-tab" href="#loc-overseas">해외</a>
+    </nav>
+    <section class="lo-group lo-group--first" id="loc-domestic" aria-labelledby="loc-domestic-h">
+      <p class="lo-group-h" id="loc-domestic-h">국내</p>
       <div class="loc-grid loc-grid--dom">
         <article class="loc">
           <div class="mapbox"><iframe class="gmap" src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EC%A4%91%EC%95%99%EB%A1%9C8%EA%B8%B8%20106&z=16&hl=ko&output=embed"
@@ -891,8 +895,9 @@ a.row:hover .thumb img{transform:scale(1.05)}
           </div>
         </article>
       </div>
-    </div>
-    <div class="lo-panel" id="lo-ovs" role="tabpanel" aria-labelledby="lo-tab-ovs" hidden>
+    </section>
+    <section class="lo-group" id="loc-overseas" aria-labelledby="loc-overseas-h">
+      <p class="lo-group-h" id="loc-overseas-h">해외</p>
       <div class="loc-grid loc-grid--ovs">
         <article class="loc">
           <div class="mapbox"><iframe class="gmap" src="https://maps.google.com/maps?q=C%E1%BB%A5m%20c%C3%B4ng%20nghi%E1%BB%87p%20B%C3%A3i%20Ba%2C%20Ch%C3%AD%20Ti%C3%AAn%2C%20Thanh%20Ba%2C%20Ph%C3%BA%20Th%E1%BB%8D%2C%20Vietnam&z=15&hl=ko&output=embed"
@@ -907,7 +912,7 @@ a.row:hover .thumb img{transform:scale(1.05)}
           </div>
         </article>
       </div>
-    </div>
+    </section>
     <footer class="site">
       <div class="f-logo"><img src="images/logo-white.png?v=20261124" alt="KYUNG WON" width="519" height="240"></div>
       <p>(주)경원상사 / 대표이사 박중근<br>
