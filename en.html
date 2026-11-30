@@ -497,6 +497,40 @@ a.row:hover .thumb img{transform:scale(1.05)}
 .csr .acts li::before{color:#6fe6c6}
 @media (max-width:980px){.csr-values,.csr-grid{grid-template-columns:1fr 1fr}.csr .acts{grid-template-columns:1fr}.csr-deco .d-rings{top:-16%;right:-16%}}
 @media (max-width:560px){.csr-values,.csr-grid{grid-template-columns:1fr}.csr-deco .d-rings{width:78%;right:-28%;top:-8%}.csr-deco .d-leaf{width:64%;left:-22%}}
+
+/* ===== 인증 및 수상실적 — 3열 인증 마크 카드 ===== */
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px;padding-top:40px;border-top:1px solid var(--ink)}
+.cert-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 16px 18px;font:inherit;color:inherit;text-align:left;cursor:pointer;min-width:0;
+  transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .3s}
+.cert-card:hover{transform:translateY(-4px);border-color:rgba(43,58,150,.32);box-shadow:0 28px 52px -36px rgba(18,20,27,.55)}
+.cert-card:focus-visible{outline:2px solid var(--indigo);outline-offset:3px}
+.cert-logo{display:grid;place-items:center;width:100%;aspect-ratio:4/3;background:var(--paper);border-radius:14px;padding:14px;overflow:hidden}
+.cert-logo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.cert-name{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:16px;padding:0 4px}
+.cert-name b{font-family:var(--f-display);font-size:19px;font-weight:800;letter-spacing:-.01em}
+.cert-name small{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft)}
+.cert-more{display:flex;align-items:center;gap:6px;margin:12px 4px 0;font-size:12.5px;font-weight:600;color:var(--indigo);opacity:.7;transition:opacity .3s}
+.cert-card:hover .cert-more,.cert-card:focus-visible .cert-more{opacity:1}
+.cert-more::before{content:"+";font-weight:700;font-size:14px;line-height:1}
+.cert-dlg{border:0;padding:0;border-radius:24px;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 40px);background:var(--paper);color:var(--ink);box-shadow:0 40px 80px -30px rgba(0,0,0,.5);overflow:auto}
+.cert-dlg::backdrop{background:rgba(10,12,20,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cert-dlg[open]{animation:cdIn .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes cdIn{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.cert-dlg-in{position:relative;padding:clamp(22px,4vw,34px)}
+.cert-dlg .cert-logo{aspect-ratio:16/7;background:#fff;border:1px solid var(--line)}
+.cert-dlg h3{margin-top:22px;font-family:var(--f-display);font-size:clamp(21px,2.6vw,27px);font-weight:800;letter-spacing:-.02em}
+.cert-dlg .cert-sub{margin-top:5px;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);line-height:1.5}
+.cert-dlg .cert-dlg-text{margin-top:16px;font-size:15.5px;line-height:1.78;color:var(--ink-soft);max-width:none}
+.cert-dlg-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(243,244,246,.9);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .25s,color .25s}
+.cert-dlg-x:hover{background:var(--ink);color:var(--paper)}
+@media (max-width:760px){.certs{grid-template-columns:1fr;gap:12px;margin-top:44px;padding-top:32px}.cert-logo{aspect-ratio:16/9}}
+
+/* ===== 공장 사진 슬라이드 — 일시정지/재생 ===== */
+.g-btns .g-pause{width:auto;height:44px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;font-family:var(--f-body);font-size:13px;font-weight:600;letter-spacing:-.01em;color:var(--ink);border:1px solid var(--line);background:none;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.g-btns .g-pause:hover{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.g-btns .g-pause[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.g-btns .g-pause .ico{font-size:11px;line-height:1;letter-spacing:0}
+@media (max-width:560px){.g-btns .g-pause{height:40px;padding:0 13px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -635,14 +669,32 @@ a.row:hover .thumb img{transform:scale(1.05)}
   <div class="wrap"><div class="wrap-inner">
     <h2 id="ce-t">Certification</h2>
     <p class="lead">To return our customers’ trust with excellent products and services,<br>we hold certifications from accredited institutions.</p>
-    <div class="wrap-feature">
-      <figure class="doc tilt"><img src="images/cert-wrap.jpg" alt="WRAP Gold Certificate of Compliance - Kyungwon Trading Corporation"></figure>
-      <div>
-        <h3>WRAP certification</h3>
-        <p>WRAP (Worldwide Responsible Accredited Production) is a non-profit organisation that promotes safe, lawful, humane and ethical manufacturing around the world through certification and education.<br>Kyungwon Corporation holds WRAP certification.</p>
-        <img class="wrap-logo" src="images/wrap-logo.jpg" alt="WRAP Certified Facility logo">
-      </div>
+    <div class="certs">
+      <button class="cert-card" type="button" data-img="images/cert-gsv.png" data-title="GSV" data-sub="Global Security Verification" data-desc="An international supply chain security verification program led by Intertek, a global testing and certification organization.">
+        <span class="cert-logo"><img src="images/cert-gsv.png" alt="GSV (Global Security Verification) logo" loading="lazy"></span>
+        <span class="cert-name"><b>GSV</b><small>Global Security Verification</small></span>
+        <span class="cert-more">View details</span>
+      </button>
+      <button class="cert-card" type="button" data-img="images/cert-smeta.png" data-title="SMETA" data-sub="Sedex Members Ethical Trade Audit" data-desc="SMETA is a global standard ethical supply chain audit program that comprehensively verifies compliance with labor standards, health and safety, environment, and business ethics at manufacturing sites.">
+        <span class="cert-logo"><img src="images/cert-smeta.png" alt="SMETA logo" loading="lazy"></span>
+        <span class="cert-name"><b>SMETA</b><small>Sedex Members Ethical Trade Audit</small></span>
+        <span class="cert-more">View details</span>
+      </button>
+      <button class="cert-card" type="button" data-img="images/cert-wrap-mark.png" data-title="WRAP" data-sub="Worldwide Responsible Accredited Production" data-desc="WRAP is an international social compliance certification program that verifies lawful and ethical labor practices, health and safety, and supply chain security in apparel, textile, and footwear manufacturing facilities worldwide.">
+        <span class="cert-logo"><img src="images/cert-wrap-mark.png" alt="WRAP logo" loading="lazy"></span>
+        <span class="cert-name"><b>WRAP</b><small>Worldwide Responsible Accredited Production</small></span>
+        <span class="cert-more">View details</span>
+      </button>
     </div>
+    <dialog class="cert-dlg" id="cert-dlg" aria-modal="true" aria-labelledby="cert-dlg-t">
+      <div class="cert-dlg-in">
+        <button class="cert-dlg-x" type="button" aria-label="Close">×</button>
+        <span class="cert-logo"><img class="cert-dlg-img" src="images/cert-gsv.png" alt=""></span>
+        <h3 id="cert-dlg-t" class="cert-dlg-title"></h3>
+        <p class="cert-sub cert-dlg-sub"></p>
+        <p class="cert-dlg-text"></p>
+      </div>
+    </dialog>
     <div class="docs">
       <figure><div class="doc tilt"><img src="images/cert-rnd.jpg" alt="R&amp;D department certification"></div><figcaption>R&amp;D department certification</figcaption></figure>
       <figure><div class="doc tilt"><img src="images/cert-innobiz-2025.jpg" alt="INNO-BIZ certificate — No. R101001-01975"></div><figcaption>INNO-BIZ certificate</figcaption></figure>
@@ -658,7 +710,7 @@ a.row:hover .thumb img{transform:scale(1.05)}
     <p class="lead">In our WRAP-certified factory in Iksan, the five processes of knitting, linking, finishing, packaging and inspection all take place under one roof.<br>This efficient process gives us high productivity and maximises customer satisfaction.</p>
     <div class="gallery" data-photos="images/factory-kr-01.jpg,images/factory-kr-02.jpg,images/factory-kr-03.jpg,images/factory-kr-04.jpg,images/factory-kr-05.jpg,images/factory-kr-06.jpg,images/factory-kr-07.jpg,images/factory-kr-08.jpg,images/factory-kr-09.jpg,images/factory-kr-10.jpg,images/factory-kr-11.jpg,images/factory-kr-12.jpg,images/factory-kr-13.jpg,images/factory-kr-14.jpg,images/factory-kr-15.jpg,images/factory-kr-16.jpg,images/factory-kr-17.jpg,images/factory-kr-18.jpg,images/factory-kr-19.jpg,images/factory-kr-20.jpg,images/factory-kr-21.jpg,images/factory-kr-22.jpg" data-alt="Kyungwon main factory photo">
       <div class="g-track"></div>
-      <div class="g-ui"><span class="g-count"></span><div class="g-btns"><button class="g-prev" aria-label="Previous photo">←</button><button class="g-next" aria-label="Next photo">→</button></div></div>
+      <div class="g-ui"><span class="g-count"></span><div class="g-btns"><button class="g-pause" type="button" aria-pressed="false" data-pause="Pause" data-play="Play" title="Pause"><span class="ico">❙❙</span><span class="txt">Pause</span></button><button class="g-prev" aria-label="Previous photo">←</button><button class="g-next" aria-label="Next photo">→</button></div></div>
     </div>
     <div class="cap">
       <div class="cap-total"><div class="k">TOTAL · capacity</div><div class="v"><span id="captotal">5,000,000</span><small>PRS/MONTH</small></div><div class="m">804 machines</div></div>
@@ -676,7 +728,7 @@ a.row:hover .thumb img{transform:scale(1.05)}
     <p class="lead">Linked with our Hanoi factory in Vietnam, we supply global brands stably and quickly.</p>
     <div class="gallery" data-photos="images/factory-ov-01.jpg,images/factory-ov-02.jpg,images/factory-ov-03.jpg,images/factory-ov-04.jpg,images/factory-ov-05.jpg,images/factory-ov-06.jpg,images/factory-ov-07.jpg,images/factory-ov-08.jpg" data-alt="Kyungwon overseas factory photo">
       <div class="g-track"></div>
-      <div class="g-ui"><span class="g-count"></span><div class="g-btns"><button class="g-prev" aria-label="Previous photo">←</button><button class="g-next" aria-label="Next photo">→</button></div></div>
+      <div class="g-ui"><span class="g-count"></span><div class="g-btns"><button class="g-pause" type="button" aria-pressed="false" data-pause="Pause" data-play="Play" title="Pause"><span class="ico">❙❙</span><span class="txt">Pause</span></button><button class="g-prev" aria-label="Previous photo">←</button><button class="g-next" aria-label="Next photo">→</button></div></div>
     </div>
     <div class="cap">
       <div class="cap-total"><div class="k">TOTAL · capacity</div><div class="v"><span id="captotal-ov">1,580,000</span><small>PRS/MONTH</small></div><div class="m">200 machines</div></div>
@@ -1065,6 +1117,17 @@ function drawEra(cv){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRa
  x.fillStyle='rgba(0,0,0,.25)';x.fillRect(0,h*.55,w,h*.45);}
 
 
+/* 인증 마크 카드: 클릭하면 설명 모달 */
+const certDlg=document.getElementById('cert-dlg');
+if(certDlg){
+ const cdImg=certDlg.querySelector('.cert-dlg-img'),cdTitle=certDlg.querySelector('.cert-dlg-title'),cdSub=certDlg.querySelector('.cert-dlg-sub'),cdText=certDlg.querySelector('.cert-dlg-text'),cdX=certDlg.querySelector('.cert-dlg-x');
+ document.querySelectorAll('.cert-card').forEach(c=>{
+  c.addEventListener('click',()=>{cdImg.src=c.dataset.img;cdImg.alt=(c.dataset.title||'')+' logo';cdTitle.textContent=c.dataset.title;cdSub.textContent=c.dataset.sub||'';cdText.textContent=c.dataset.desc;certDlg.showModal();});
+ });
+ cdX.addEventListener('click',()=>certDlg.close());
+ certDlg.addEventListener('click',e=>{if(e.target===certDlg)certDlg.close()});
+}
+
 /* FACTORY 국내공장: 사진 슬라이드 + 설비 표 (원본 그대로) */
 document.querySelectorAll('.gallery').forEach(g=>{
  const photos=g.dataset.photos.split(','),alt=g.dataset.alt,track=g.querySelector('.g-track'),count=g.querySelector('.g-count'),prev=g.querySelector('.g-prev'),next=g.querySelector('.g-next');
@@ -1076,11 +1139,17 @@ document.querySelectorAll('.gallery').forEach(g=>{
  track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==gi){gi=i;upd()}},{passive:true});
  upd();
  // 자동 넘김: 4초마다 다음 사진, 마지막 다음은 처음으로. 마우스를 올리거나 화면 밖이면 멈춤
- if(slides.length>1&&!reduce){let hover=false,seen=false;
+ const pauseB=g.querySelector('.g-pause');
+ if(slides.length>1&&!reduce){let hover=false,seen=false,timer=null,playing=true;
   g.addEventListener('pointerenter',()=>hover=true);g.addEventListener('pointerleave',()=>hover=false);
   g.addEventListener('focusin',()=>hover=true);g.addEventListener('focusout',()=>hover=false);
   new IntersectionObserver(es=>es.forEach(e=>seen=e.isIntersecting)).observe(g);
-  setInterval(()=>{if(!hover&&seen&&!document.hidden)go(gi===slides.length-1?0:gi+1)},4000);}
+  const play=()=>{if(timer)return;timer=setInterval(()=>{if(!hover&&seen&&!document.hidden)go(gi===slides.length-1?0:gi+1)},4000)};
+  const pause=()=>{if(timer){clearInterval(timer);timer=null}};
+  const sync=()=>{if(!pauseB)return;const t=pauseB.querySelector('.txt'),i=pauseB.querySelector('.ico');t.textContent=playing?pauseB.dataset.pause:pauseB.dataset.play;i.textContent=playing?'\u2759\u2759':'\u25B6';pauseB.setAttribute('aria-pressed',String(!playing));pauseB.title=t.textContent};
+  if(pauseB){pauseB.addEventListener('click',()=>{playing=!playing;playing?play():pause();sync()});sync()}
+  play();
+ }else if(pauseB){pauseB.hidden=true}
 });
 const capRows=[['200N S/C',246,1500000],['132N S/C, TERRY M/C',120,750000],['168N S/C',110,700000],['120N S/C',40,250000],['144N S/C',40,250000],['200N D/C',70,450000],['168N D/C',114,700000],['84N D/C (72N D/C, 96N D/C)',64,400000]];
 $('#captable tbody').innerHTML=capRows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2].toLocaleString('en-US')} PRS<span class="bar" style="--w:${(r[2]/1500000*100).toFixed(1)}%"></span></td></tr>`).join('');
