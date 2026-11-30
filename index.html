@@ -193,13 +193,14 @@ header.site.scrolled{border-color:var(--line)}
 .h-strip[data-i="3"] .h-strip-in{filter:none}
 .h-strip.on .h-strip-in{filter:none;transform:scale(1)}
 .h-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(25,27,34,.5) 0%,rgba(25,27,34,.24) 18%,rgba(25,27,34,.5) 34%,rgba(25,27,34,.84) 56%,rgba(25,27,34,.92) 100%)}
-@media (max-width:1023px){.h-strip:not(:first-child){display:none}.h-strip,.h-strip-in{left:0!important;width:100%!important}.h-strip .h-strip-in{filter:none!important;transform:none!important}.h-bg::after{background:linear-gradient(180deg,rgba(25,27,34,.6) 0%,rgba(25,27,34,.8) 30%,rgba(25,27,34,.9) 100%)}}
+@media (max-width:1023px){.h-bg::after{background:linear-gradient(180deg,rgba(25,27,34,.6) 0%,rgba(25,27,34,.62) 20%,rgba(25,27,34,.74) 100%)}}
 .history>.wrap,.history .h-pin{position:relative;z-index:2}
 @media (prefers-reduced-motion:reduce){.h-ph,.h-strip-in{transition:none}.h-strip-in,.h-strip.on .h-strip-in{transform:none}}
 .h-pin{overflow:hidden;margin-top:56px}
 .h-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,40px);max-width:1440px;margin-inline:auto;padding-left:calc(var(--gut) + clamp(0px,3vw,48px));padding-right:calc(var(--gut-r) + clamp(0px,3vw,48px));padding-bottom:clamp(60px,8vw,120px);align-items:start}
 .era{min-width:0;transition:opacity .4s ease}
 .h-track.dim .era{opacity:.55}.h-track.dim .era.on{opacity:1}
+@media (hover:none),(pointer:coarse){.era{cursor:pointer;-webkit-tap-highlight-color:transparent}}
 /* 클래식 에디토리얼: 박스 없이 굵은 가로선 + 큰 연도 타이포 */
 .era-head{--era-line:rgba(244,245,247,.78);--era-label:rgba(244,245,247,.62);--era-ink:#f4f5f7;position:relative;display:flex;flex-direction:column;padding:20px 0 22px;border-bottom:1px solid rgba(255,255,255,.16)}
 .era-head::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--era-line)}
@@ -1146,22 +1147,38 @@ track.innerHTML=eras.map((r,i)=>`<article class="era"><div class="era-head"><div
   photos.forEach(function(p,k){const l=document.createElement('div');l.className='h-ph'+(k?'':' on');l.dataset.src=p;inner.appendChild(l);layers.push(l)});
   s.appendChild(inner);bg.appendChild(s);strips.push({el:s,inner:inner});
  }
- /* 조각 경계를 실제 연도 칸 사이(간격 가운데)에 맞춤 */
+ /* 조각 경계를 실제 연도 칸 사이(간격 가운데)에 맞춤 — 4칸(데스크톱)·2칸(태블릿)·1칸(모바일) 모두 연대별 1조각 */
+ function cuts(vals,ends,full){const u=[];vals.forEach(function(v,i){if(!u.some(function(x){return Math.abs(x.s-v)<2}))u.push({s:v,e:ends[i]});else{const x=u.find(function(x){return Math.abs(x.s-v)<2});x.e=Math.max(x.e,ends[i])}});u.sort(function(a,b){return a.s-b.s});const b=[0];for(let i=1;i<u.length;i++)b.push((u[i-1].e+u[i].s)/2);b.push(full);return{u:u,b:b}}
  function layout(){
-  if(!wide.matches||eraEls.length!==N)return;
-  const sr=sec.getBoundingClientRect(),W=sr.width,r=eraEls.map(function(e){return e.getBoundingClientRect()});
-  const b=[0];for(let i=1;i<N;i++)b.push((r[i-1].right+r[i].left)/2-sr.left);b.push(W);
-  strips.forEach(function(s,i){s.el.style.left=b[i]+'px';s.el.style.width=(b[i+1]-b[i])+'px';s.inner.style.left=(-b[i])+'px';s.inner.style.width=W+'px'});
+  if(eraEls.length!==N)return;
+  const sr=sec.getBoundingClientRect(),W=sr.width,H=sr.height,r=eraEls.map(function(e){const q=e.getBoundingClientRect();return{l:q.left-sr.left,r:q.right-sr.left,t:q.top-sr.top,b:q.bottom-sr.top}});
+  const cx=cuts(r.map(function(q){return q.l}),r.map(function(q){return q.r}),W),cy=cuts(r.map(function(q){return q.t}),r.map(function(q){return q.b}),H);
+  strips.forEach(function(s,i){
+   const ci=cx.u.findIndex(function(x){return Math.abs(x.s-r[i].l)<2}),ri=cy.u.findIndex(function(x){return Math.abs(x.s-r[i].t)<2});
+   const x0=cx.b[ci],x1=cx.b[ci+1],y0=ri===0?0:cy.b[ri],y1=cy.b[ri+1];
+   s.el.style.left=x0+'px';s.el.style.width=(x1-x0)+'px';s.el.style.top=y0+'px';s.el.style.height=(y1-y0)+'px';
+   s.inner.style.left=(-x0)+'px';s.inner.style.width=W+'px';s.inner.style.top=(-y0)+'px';s.inner.style.height=H+'px';
+  });
  }
  layout();
  if(window.ResizeObserver)new ResizeObserver(layout).observe(sec);else addEventListener('resize',layout);
  if(wide.addEventListener)wide.addEventListener('change',layout);
- /* 호버: 해당 연대 조각만 컬러, 나머지 칸은 살짝 흐리게 */
+ /* 마우스: 올린 연대 조각만 컬러, 나머지 칸은 살짝 흐리게 */
  const track=document.getElementById('htrack');
- function focusEra(n){strips.forEach(function(s,i){s.el.classList.toggle('on',i===n)});eraEls.forEach(function(e,i){e.classList.toggle('on',i===n)});track.classList.toggle('dim',n!=null)}
- eraEls.forEach(function(e,i){e.addEventListener('pointerenter',function(ev){if(!wide.matches||!canHover.matches||ev.pointerType==='touch')return;focusEra(i)})});
- track.addEventListener('pointerleave',function(){focusEra(null)});
- wide.addEventListener&&wide.addEventListener('change',function(){focusEra(null)});
+ let cur=null;
+ function focusEra(n){cur=n;strips.forEach(function(s,i){s.el.classList.toggle('on',i===n)});eraEls.forEach(function(e,i){e.classList.toggle('on',i===n)});track.classList.toggle('dim',n!=null)}
+ eraEls.forEach(function(e,i){e.addEventListener('pointerenter',function(ev){if(!canHover.matches||ev.pointerType!=='mouse')return;focusEra(i)})});
+ track.addEventListener('pointerleave',function(ev){if(ev.pointerType==='mouse')focusEra(null)});
+ /* 터치(모바일·태블릿): 스크롤하면 화면 가운데 온 연대가 컬러로, 탭하면 그 연대가 컬러로 */
+ let tapLock=0,raf=0;
+ function centered(){
+  const mid=innerHeight/2,sr=sec.getBoundingClientRect();if(sr.bottom<0||sr.top>innerHeight)return null;
+  let best=null,bd=1e9;eraEls.forEach(function(e,i){const q=e.getBoundingClientRect();if(q.bottom<innerHeight*.15||q.top>innerHeight*.85)return;const d=q.top<=mid&&q.bottom>=mid?0:Math.min(Math.abs(q.top-mid),Math.abs(q.bottom-mid));if(d<bd){bd=d;best=i}});return best;
+ }
+ function onScroll(){if(canHover.matches||raf)return;raf=requestAnimationFrame(function(){raf=0;if(Date.now()<tapLock)return;const n=centered();if(n!==cur)focusEra(n)})}
+ addEventListener('scroll',onScroll,{passive:true});
+ eraEls.forEach(function(e,i){e.addEventListener('click',function(){if(canHover.matches)return;tapLock=Date.now()+700;focusEra(i)})});
+ if(canHover.addEventListener)canHover.addEventListener('change',function(){focusEra(null);onScroll()});
  /* 사진 교대(기존과 동일한 6장·5.5초) — 화면 근처에 올 때만 로드·재생 */
  let loaded=false,hbI=0,hbTimer=null;
  function load(){if(loaded)return;loaded=true;layers.forEach(function(l){l.style.backgroundImage='url("'+l.dataset.src+'")'})}
