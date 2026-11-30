@@ -182,19 +182,24 @@ header.site.scrolled{border-color:var(--line)}
 .history .eyebrow{color:rgba(244,245,247,.7)}
 .history .lead{color:rgba(244,245,247,.74);max-width:none}
 .h-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--charcoal)}
-.h-bg-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
-.h-bg-slide.on{opacity:.23}
-.h-bg-slide img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(1);transition:transform 7.5s ease-out}
-.h-bg-slide img.base{filter:grayscale(100%) contrast(1.06) brightness(.95)}
-.h-bg-slide img.clr{filter:contrast(1.02) saturate(1.06) brightness(.97);-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 58%,rgba(0,0,0,.35) 78%,rgba(0,0,0,.85) 100%);mask-image:linear-gradient(90deg,rgba(0,0,0,0) 58%,rgba(0,0,0,.35) 78%,rgba(0,0,0,.85) 100%)}
-.h-bg-slide.on img{transform:scale(1.07)}
-.h-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(24,26,32,.62) 0%,rgba(24,26,32,.3) 38%,rgba(24,26,32,.4) 72%,rgba(24,26,32,.74) 100%),radial-gradient(115% 85% at 50% 42%,rgba(24,26,32,0) 0%,rgba(24,26,32,.36) 58%,rgba(24,26,32,.8) 100%)}
-@media (max-width:760px){.h-bg-slide img.clr{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.85) 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.85) 100%)}}
+/* 연대별 4분할 배경: 같은 공장 사진을 연도 칸에 맞춰 4조각으로 나누고 과거→현재로 흑백→컬러 */
+.h-strip{position:absolute;top:0;bottom:0;left:0;width:100%;overflow:hidden}
+.h-strip-in{position:absolute;top:0;bottom:0;left:0;width:100%;transform:scale(1.04);transform-origin:50% 45%;transition:filter .8s ease,transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.h-ph{position:absolute;inset:0;background-size:cover;background-position:50% 45%;background-repeat:no-repeat;opacity:0;transition:opacity 1.8s ease}
+.h-ph.on{opacity:1}
+.h-strip[data-i="0"] .h-strip-in{filter:grayscale(1) brightness(.85)}
+.h-strip[data-i="1"] .h-strip-in{filter:grayscale(.7) sepia(.25) brightness(.9)}
+.h-strip[data-i="2"] .h-strip-in{filter:grayscale(.3)}
+.h-strip[data-i="3"] .h-strip-in{filter:none}
+.h-strip.on .h-strip-in{filter:none;transform:scale(1)}
+.h-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(25,27,34,.5) 0%,rgba(25,27,34,.24) 18%,rgba(25,27,34,.5) 34%,rgba(25,27,34,.84) 56%,rgba(25,27,34,.92) 100%)}
+@media (max-width:1023px){.h-strip:not(:first-child){display:none}.h-strip,.h-strip-in{left:0!important;width:100%!important}.h-strip .h-strip-in{filter:none!important;transform:none!important}.h-bg::after{background:linear-gradient(180deg,rgba(25,27,34,.6) 0%,rgba(25,27,34,.8) 30%,rgba(25,27,34,.9) 100%)}}
 .history>.wrap,.history .h-pin{position:relative;z-index:2}
-@media (prefers-reduced-motion:reduce){.h-bg-slide{transition:none}.h-bg-slide img{transition:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.h-ph,.h-strip-in{transition:none}.h-strip-in,.h-strip.on .h-strip-in{transform:none}}
 .h-pin{overflow:hidden;margin-top:56px}
-.h-track{display:flex;gap:clamp(20px,3vw,40px);padding-left:var(--gut);padding-right:var(--gut-r);padding-bottom:clamp(60px,8vw,120px);width:max-content;align-items:flex-start}
-.era{width:min(82vw,420px);flex:none}
+.h-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,40px);max-width:1440px;margin-inline:auto;padding-left:calc(var(--gut) + clamp(0px,3vw,48px));padding-right:calc(var(--gut-r) + clamp(0px,3vw,48px));padding-bottom:clamp(60px,8vw,120px);align-items:start}
+.era{min-width:0;transition:opacity .4s ease}
+.h-track.dim .era{opacity:.55}.h-track.dim .era.on{opacity:1}
 /* 클래식 에디토리얼: 박스 없이 굵은 가로선 + 큰 연도 타이포 */
 .era-head{--era-line:rgba(244,245,247,.78);--era-label:rgba(244,245,247,.62);--era-ink:#f4f5f7;position:relative;display:flex;flex-direction:column;padding:20px 0 22px;border-bottom:1px solid rgba(255,255,255,.16)}
 .era-head::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--era-line)}
@@ -208,7 +213,9 @@ header.site.scrolled{border-color:var(--line)}
 .events li{display:grid;grid-template-columns:86px 1fr;gap:12px;padding-block:14px;border-bottom:1px dashed rgba(255,255,255,.12);min-width:0}
 .events time{font-family:var(--f-mono);font-size:15px;color:rgba(244,245,247,.74);font-variant-numeric:tabular-nums}
 .events span{font-size:15px;line-height:1.55}
-@media (max-width:760px){.h-track{width:auto;flex-direction:column}.era{width:100%}}
+@media (min-width:1024px) and (max-width:1279px){.events li{grid-template-columns:72px 1fr;gap:10px}.events time,.events span{font-size:14px}}
+@media (max-width:1023px){.h-track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.h-track{grid-template-columns:1fr}}
 
 /* ---------- 인증 및 수상실적 ---------- */
 .cert{padding-block:clamp(80px,10vw,140px)}
@@ -672,15 +679,8 @@ a.row:hover .thumb img{transform:scale(1.05)}
 
 <!-- 연혁 -->
 <section class="history" id="history" aria-labelledby="hi-t">
-  <!-- 뒷배경: 국내공장·해외공장 사진만 교대로 배치. 각 사진은 흑백 베이스(.base) 위에 동일 사진 컬러 레이어(.clr)를 겹쳐 왼쪽 흑백 → 오른쪽 컬러로 이어짐 -->
-  <div class="h-bg" aria-hidden="true">
-    <div class="h-bg-slide h-bg-slide--kr"><img class="base" src="images/factory-kr-01.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"><img class="clr" src="images/factory-kr-01.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
-    <div class="h-bg-slide h-bg-slide--ov"><img class="base" src="images/factory-ov-01.jpg" alt="" width="1920" height="1168" loading="lazy" decoding="async"><img class="clr" src="images/factory-ov-01.jpg" alt="" width="1920" height="1168" loading="lazy" decoding="async"></div>
-    <div class="h-bg-slide h-bg-slide--kr"><img class="base" src="images/factory-kr-03.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"><img class="clr" src="images/factory-kr-03.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
-    <div class="h-bg-slide h-bg-slide--ov"><img class="base" src="images/factory-ov-05.jpg" alt="" width="1920" height="1081" loading="lazy" decoding="async"><img class="clr" src="images/factory-ov-05.jpg" alt="" width="1920" height="1081" loading="lazy" decoding="async"></div>
-    <div class="h-bg-slide h-bg-slide--kr"><img class="base" src="images/factory-kr-09.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"><img class="clr" src="images/factory-kr-09.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
-    <div class="h-bg-slide h-bg-slide--ov"><img class="base" src="images/factory-ov-06.jpg" alt="" width="1920" height="1081" loading="lazy" decoding="async"><img class="clr" src="images/factory-ov-06.jpg" alt="" width="1920" height="1081" loading="lazy" decoding="async"></div>
-  </div>
+  <!-- 뒷배경: 국내·해외공장 사진 6장을 교대로, 연도 칸에 맞춘 4조각(1990’s 흑백 → 2020’s 컬러). 조각은 스크립트가 생성 -->
+  <div class="h-bg" aria-hidden="true" data-photos="images/factory-kr-01.jpg,images/factory-ov-01.jpg,images/factory-kr-03.jpg,images/factory-ov-05.jpg,images/factory-kr-09.jpg,images/factory-ov-06.jpg"></div>
   <div class="wrap"><div class="wrap-inner">
     <h2 id="hi-t">연혁</h2>
     <p class="lead" style="margin-top:20px">경원상사는 1995년 창사 이래로, 자체 공장을 바탕으로 한 높은 기술력과 변화를 두려워하지 않는 도전정신으로 전 세계를 아우르는 섬유 제품 기업으로 자리매김하였습니다.</p>
@@ -1133,17 +1133,42 @@ const eras=[
 const track=$('#htrack');
 track.innerHTML=eras.map((r,i)=>`<article class="era"><div class="era-head"><div class="era-top"><span class="era-no">${String(i+1).padStart(2,'0')}</span><span class="era-rule" aria-hidden="true"></span><span class="era-tag">${r.g}</span></div><div class="yr">${r.y}</div><div class="tt">${r.t}</div></div><ol class="events">${r.e.map(e=>`<li><time>${e[0]}</time><span>${e[1]}</span></li>`).join('')}</ol></article>`).join('');
 
-/* 연혁: 은은한 흑백 사진 슬라이드 배경 */
+/* 연혁: 연대별 4분할 공장 사진 배경(과거 흑백 → 현재 컬러) + 연도 칸 호버 시 해당 조각 컬러 */
 (function(){
- const bg=document.querySelector('.history .h-bg');if(!bg)return;
- const slides=[].slice.call(bg.querySelectorAll('.h-bg-slide'));if(slides.length<2)return;
- const hbReduce=matchMedia('(prefers-reduced-motion: reduce)');
- let hbI=0,hbTimer=null;
- function hbShow(n){slides[hbI].classList.remove('on');hbI=n;slides[hbI].classList.add('on')}
- function hbStart(){if(hbTimer||hbReduce.matches)return;hbTimer=setInterval(function(){hbShow((hbI+1)%slides.length)},5500)}
+ const sec=document.getElementById('history'),bg=sec&&sec.querySelector('.h-bg');if(!bg)return;
+ const photos=(bg.dataset.photos||'').split(',').map(function(s){return s.trim()}).filter(Boolean);if(!photos.length)return;
+ const eraEls=[].slice.call(document.querySelectorAll('#htrack .era'));
+ const N=4,wide=matchMedia('(min-width:1024px)'),canHover=matchMedia('(hover:hover) and (pointer:fine)'),hbReduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const strips=[],layers=[];
+ for(let i=0;i<N;i++){
+  const s=document.createElement('div');s.className='h-strip';s.dataset.i=i;
+  const inner=document.createElement('div');inner.className='h-strip-in';
+  photos.forEach(function(p,k){const l=document.createElement('div');l.className='h-ph'+(k?'':' on');l.dataset.src=p;inner.appendChild(l);layers.push(l)});
+  s.appendChild(inner);bg.appendChild(s);strips.push({el:s,inner:inner});
+ }
+ /* 조각 경계를 실제 연도 칸 사이(간격 가운데)에 맞춤 */
+ function layout(){
+  if(!wide.matches||eraEls.length!==N)return;
+  const sr=sec.getBoundingClientRect(),W=sr.width,r=eraEls.map(function(e){return e.getBoundingClientRect()});
+  const b=[0];for(let i=1;i<N;i++)b.push((r[i-1].right+r[i].left)/2-sr.left);b.push(W);
+  strips.forEach(function(s,i){s.el.style.left=b[i]+'px';s.el.style.width=(b[i+1]-b[i])+'px';s.inner.style.left=(-b[i])+'px';s.inner.style.width=W+'px'});
+ }
+ layout();
+ if(window.ResizeObserver)new ResizeObserver(layout).observe(sec);else addEventListener('resize',layout);
+ if(wide.addEventListener)wide.addEventListener('change',layout);
+ /* 호버: 해당 연대 조각만 컬러, 나머지 칸은 살짝 흐리게 */
+ const track=document.getElementById('htrack');
+ function focusEra(n){strips.forEach(function(s,i){s.el.classList.toggle('on',i===n)});eraEls.forEach(function(e,i){e.classList.toggle('on',i===n)});track.classList.toggle('dim',n!=null)}
+ eraEls.forEach(function(e,i){e.addEventListener('pointerenter',function(ev){if(!wide.matches||!canHover.matches||ev.pointerType==='touch')return;focusEra(i)})});
+ track.addEventListener('pointerleave',function(){focusEra(null)});
+ wide.addEventListener&&wide.addEventListener('change',function(){focusEra(null)});
+ /* 사진 교대(기존과 동일한 6장·5.5초) — 화면 근처에 올 때만 로드·재생 */
+ let loaded=false,hbI=0,hbTimer=null;
+ function load(){if(loaded)return;loaded=true;layers.forEach(function(l){l.style.backgroundImage='url("'+l.dataset.src+'")'})}
+ function hbShow(n){hbI=n;layers.forEach(function(l,k){l.classList.toggle('on',k%photos.length===n)})}
+ function hbStart(){if(hbTimer||hbReduce.matches||photos.length<2)return;hbTimer=setInterval(function(){hbShow((hbI+1)%photos.length)},5500)}
  function hbStop(){if(hbTimer){clearInterval(hbTimer);hbTimer=null}}
- hbShow(0);
- new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?hbStart():hbStop()})},{threshold:.01}).observe(bg);
+ new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load();hbStart()}else hbStop()})},{rootMargin:'600px 0px'}).observe(sec);
  if(hbReduce.addEventListener)hbReduce.addEventListener('change',function(){hbStop();hbReduce.matches?hbShow(0):hbStart()});
 })();
 
@@ -1270,8 +1295,6 @@ if(hasGsap&&!reduce){
  gsap.from('.vm',{y:60,duration:1,ease:'expo.out',stagger:.15,immediateRender:false,scrollTrigger:{trigger:'#tri',start:'top 80%'}});
  gsap.fromTo('#triPath',{strokeDashoffset:1200},{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'#tri',start:'top 80%',end:'bottom 50%',scrub:true}});
  gsap.fromTo('.vision-band',{clipPath:'inset(12% 8% 12% 8% round 28px)'},{clipPath:'inset(0% 0% 0% 0% round 28px)',ease:'none',scrollTrigger:{trigger:'.vision-band',start:'top bottom',end:'center center',scrub:true}});
- ScrollTrigger.matchMedia({'(min-width: 761px)':()=>{const dist=()=>track.scrollWidth-innerWidth;
-  gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#hpin',start:'top 18%',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true}});}});
  gsap.from('.wrap-feature .doc',{rotateY:-25,x:-60,duration:1.3,ease:'expo.out',immediateRender:false,scrollTrigger:{trigger:'.wrap-feature',start:'top 80%'}});
  gsap.from('.docs figure',{y:90,rotate:i=>[-5,2,6][i],duration:1.2,ease:'expo.out',stagger:.12,immediateRender:false,scrollTrigger:{trigger:'.docs',start:'top 85%'}});
  gsap.utils.toArray('.g-track').forEach(t=>gsap.from(t,{clipPath:'inset(10% 6% 10% 6% round 28px)',duration:1.4,ease:'expo.out',immediateRender:false,scrollTrigger:{trigger:t,start:'top 85%'}}));
