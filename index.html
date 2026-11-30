@@ -277,6 +277,14 @@ header.site.scrolled{border-color:var(--line)}
 .copy{background:none;border:1px solid color-mix(in srgb,var(--paper) 30%,transparent);color:var(--paper);border-radius:999px;padding:4px 12px;font:inherit;font-size:12px;cursor:pointer}
 .loc dd .copy{margin-left:auto}
 .copy:hover{background:var(--paper);color:var(--ink)}
+/* 국내·해외 탭 */
+.lo-tabs{display:inline-flex;gap:4px;margin-top:clamp(22px,3vw,34px);padding:5px;border-radius:999px;border:1px solid color-mix(in srgb,var(--paper) 22%,transparent);background:color-mix(in srgb,var(--paper) 6%,transparent);max-width:100%}
+.lo-tab{appearance:none;-webkit-appearance:none;font:inherit;font-size:15px;font-weight:600;letter-spacing:-.01em;color:color-mix(in srgb,var(--paper) 75%,transparent);background:none;border:1px solid transparent;border-radius:999px;padding:9px 26px;cursor:pointer;white-space:nowrap;transition:background .25s ease,color .25s ease,border-color .25s ease}
+.lo-tab:hover{color:var(--paper);background:color-mix(in srgb,var(--paper) 12%,transparent)}
+.lo-tab[aria-selected="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.lo-tab:focus-visible{outline:2px solid color-mix(in srgb,var(--paper) 70%,transparent);outline-offset:2px}
+.lo-panel[hidden]{display:none}
+.lo-panel>.loc-grid{margin-top:clamp(28px,3.4vw,44px)}
 footer.site{margin-top:90px;display:flex;gap:32px;flex-wrap:wrap;font-size:13px;line-height:1.9;color:color-mix(in srgb,var(--paper) 55%,transparent);border-top:1px solid color-mix(in srgb,var(--paper) 16%,transparent);padding-top:28px}
 footer.site p{max-width:none}
 /* 허용 IP에서만 보이는 관리자 버튼 (js/admin-link.js) */
@@ -294,6 +302,15 @@ footer.site .admin-link{margin-left:auto;align-self:flex-start;padding:4px 12px}
 .loc dl{grid-template-columns:96px 1fr}
 .loc dt,.loc dd{padding-block:16px}
 .loc dd{font-size:18px}
+.loc-grid--dom{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.6vw,40px)}
+.loc-grid--dom .loc{display:block;padding-bottom:0;border-bottom:0}
+.loc-grid--dom .mapbox{aspect-ratio:4/3}
+.loc-grid--dom .loc h3{margin-top:22px;font-size:clamp(21px,1.9vw,26px);padding-bottom:13px}
+.loc-grid--dom .loc dl{grid-template-columns:84px 1fr}
+.loc-grid--dom .loc dt,.loc-grid--dom .loc dd{padding-block:13px}
+.loc-grid--dom .loc dd{font-size:16.5px}
+.loc-grid--ovs .loc{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}
+.loc-grid--ovs .mapbox{aspect-ratio:4/3}
 }
 
 .cursor{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--indigo);pointer-events:none;z-index:100;transition:width .3s,height .3s,opacity .3s;opacity:0}
@@ -839,47 +856,57 @@ a.row:hover .thumb img{transform:scale(1.05)}
 <section class="contact" id="location" aria-labelledby="lo-t">
   <div class="wrap"><div class="wrap-inner">
     <h2 id="lo-t">찾아오시는 길</h2>
-    <div class="loc-grid">
-      <article class="loc">
-        <div class="mapbox"><iframe class="gmap" src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EC%A4%91%EC%95%99%EB%A1%9C8%EA%B8%B8%20106&z=16&hl=ko&output=embed"
-            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
-            title="서울 사무실 위치 지도 — 서울시 서초구 서초중앙로8길 106 중산빌딩"></iframe>
-          <div class="maplinks"><a href="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EC%A4%91%EC%95%99%EB%A1%9C8%EA%B8%B8%20106" target="_blank" rel="noopener">구글맵 ↗</a></div></div>
-        <div class="loc-info">
-        <h3>서울 사무실</h3>
-        <dl>
-          <dt>주소</dt><dd><span>서울시 서초구 서초중앙로8길 106 중산빌딩 5층</span><button class="copy" data-copy="서울시 서초구 서초중앙로8길 106 중산빌딩 5층">복사</button></dd>
-          <dt>대표번호</dt><dd><span>02-532-6311</span><button class="copy" data-copy="02-532-6311">복사</button></dd>
-          <dt>FAX</dt><dd><span>02-587-3055</span></dd>
-        </dl>
-        </div>
-      </article>
-      <article class="loc">
-        <div class="mapbox"><iframe class="gmap" src="https://maps.google.com/maps?q=%EC%A0%84%EB%9D%BC%EB%B6%81%EB%8F%84%20%EC%9D%B5%EC%82%B0%EC%8B%9C%20%EC%84%9D%EC%95%94%EB%A1%9C%2017%EA%B8%B8%20147&z=16&hl=ko&output=embed"
-            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
-            title="본사·국내공장(익산) 위치 지도 — 전라북도 익산시 석암로 17길 147"></iframe>
-          <div class="maplinks"><a href="https://www.google.com/maps/search/?api=1&query=%EC%A0%84%EB%9D%BC%EB%B6%81%EB%8F%84%20%EC%9D%B5%EC%82%B0%EC%8B%9C%20%EC%84%9D%EC%95%94%EB%A1%9C%2017%EA%B8%B8%20147" target="_blank" rel="noopener">구글맵 ↗</a></div></div>
-        <div class="loc-info">
-        <h3>본사·국내공장(익산)</h3>
-        <dl>
-          <dt>주소</dt><dd><span>전라북도 익산시 석암로 17길 147</span><button class="copy" data-copy="전라북도 익산시 석암로 17길 147">복사</button></dd>
-          <dt>대표번호</dt><dd><span>063-835-3111</span><button class="copy" data-copy="063-835-3111">복사</button></dd>
-          <dt>FAX</dt><dd><span>063-835-4079</span></dd>
-        </dl>
-        </div>
-      </article>
-      <article class="loc">
-        <div class="mapbox"><iframe class="gmap" src="https://maps.google.com/maps?q=C%E1%BB%A5m%20c%C3%B4ng%20nghi%E1%BB%87p%20B%C3%A3i%20Ba%2C%20Ch%C3%AD%20Ti%C3%AAn%2C%20Thanh%20Ba%2C%20Ph%C3%BA%20Th%E1%BB%8D%2C%20Vietnam&z=15&hl=ko&output=embed"
-            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
-            title="해외공장(베트남 하노이) 위치 지도 — 바이바 산업단지(Bai Ba Industrial Cluster), Chi Tien, Phu Tho"></iframe>
-          <div class="maplinks"><a href="https://www.google.com/maps/search/?api=1&query=C%E1%BB%A5m%20c%C3%B4ng%20nghi%E1%BB%87p%20B%C3%A3i%20Ba%2C%20Ch%C3%AD%20Ti%C3%AAn%2C%20Thanh%20Ba%2C%20Ph%C3%BA%20Th%E1%BB%8D%2C%20Vietnam" target="_blank" rel="noopener">구글맵 ↗</a></div></div>
-        <div class="loc-info">
-        <h3>해외공장(베트남 하노이)</h3>
-        <dl>
-          <dt>주소</dt><dd><span>Lot CN14, Bai Ba Industrial Cluster, Chi Tien Commune, Phu Tho Province.</span><button class="copy" data-copy="Lot CN14, Bai Ba Industrial Cluster, Chi Tien Commune, Phu Tho Province.">복사</button></dd>
-        </dl>
-        </div>
-      </article>
+    <div class="lo-tabs" role="tablist" aria-label="지점 구분">
+      <button class="lo-tab" type="button" role="tab" id="lo-tab-dom" aria-controls="lo-dom" aria-selected="true" tabindex="0">국내</button>
+      <button class="lo-tab" type="button" role="tab" id="lo-tab-ovs" aria-controls="lo-ovs" aria-selected="false" tabindex="-1">해외</button>
+    </div>
+    <div class="lo-panel" id="lo-dom" role="tabpanel" aria-labelledby="lo-tab-dom">
+      <div class="loc-grid loc-grid--dom">
+        <article class="loc">
+          <div class="mapbox"><iframe class="gmap" src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EC%A4%91%EC%95%99%EB%A1%9C8%EA%B8%B8%20106&z=16&hl=ko&output=embed"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+              title="서울 사무실 위치 지도 — 서울시 서초구 서초중앙로8길 106 중산빌딩"></iframe>
+            <div class="maplinks"><a href="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EC%A4%91%EC%95%99%EB%A1%9C8%EA%B8%B8%20106" target="_blank" rel="noopener">구글맵 ↗</a></div></div>
+          <div class="loc-info">
+          <h3>서울 사무실</h3>
+          <dl>
+            <dt>주소</dt><dd><span>서울시 서초구 서초중앙로8길 106 중산빌딩 5층</span><button class="copy" data-copy="서울시 서초구 서초중앙로8길 106 중산빌딩 5층">복사</button></dd>
+            <dt>대표번호</dt><dd><span>02-532-6311</span><button class="copy" data-copy="02-532-6311">복사</button></dd>
+            <dt>FAX</dt><dd><span>02-587-3055</span></dd>
+          </dl>
+          </div>
+        </article>
+        <article class="loc">
+          <div class="mapbox"><iframe class="gmap" src="https://maps.google.com/maps?q=%EC%A0%84%EB%9D%BC%EB%B6%81%EB%8F%84%20%EC%9D%B5%EC%82%B0%EC%8B%9C%20%EC%84%9D%EC%95%94%EB%A1%9C%2017%EA%B8%B8%20147&z=16&hl=ko&output=embed"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+              title="본사·국내공장(익산) 위치 지도 — 전라북도 익산시 석암로 17길 147"></iframe>
+            <div class="maplinks"><a href="https://www.google.com/maps/search/?api=1&query=%EC%A0%84%EB%9D%BC%EB%B6%81%EB%8F%84%20%EC%9D%B5%EC%82%B0%EC%8B%9C%20%EC%84%9D%EC%95%94%EB%A1%9C%2017%EA%B8%B8%20147" target="_blank" rel="noopener">구글맵 ↗</a></div></div>
+          <div class="loc-info">
+          <h3>본사·국내공장(익산)</h3>
+          <dl>
+            <dt>주소</dt><dd><span>전라북도 익산시 석암로 17길 147</span><button class="copy" data-copy="전라북도 익산시 석암로 17길 147">복사</button></dd>
+            <dt>대표번호</dt><dd><span>063-835-3111</span><button class="copy" data-copy="063-835-3111">복사</button></dd>
+            <dt>FAX</dt><dd><span>063-835-4079</span></dd>
+          </dl>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="lo-panel" id="lo-ovs" role="tabpanel" aria-labelledby="lo-tab-ovs" hidden>
+      <div class="loc-grid loc-grid--ovs">
+        <article class="loc">
+          <div class="mapbox"><iframe class="gmap" src="https://maps.google.com/maps?q=C%E1%BB%A5m%20c%C3%B4ng%20nghi%E1%BB%87p%20B%C3%A3i%20Ba%2C%20Ch%C3%AD%20Ti%C3%AAn%2C%20Thanh%20Ba%2C%20Ph%C3%BA%20Th%E1%BB%8D%2C%20Vietnam&z=15&hl=ko&output=embed"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+              title="해외공장(베트남 하노이) 위치 지도 — 바이바 산업단지(Bai Ba Industrial Cluster), Chi Tien, Phu Tho"></iframe>
+            <div class="maplinks"><a href="https://www.google.com/maps/search/?api=1&query=C%E1%BB%A5m%20c%C3%B4ng%20nghi%E1%BB%87p%20B%C3%A3i%20Ba%2C%20Ch%C3%AD%20Ti%C3%AAn%2C%20Thanh%20Ba%2C%20Ph%C3%BA%20Th%E1%BB%8D%2C%20Vietnam" target="_blank" rel="noopener">구글맵 ↗</a></div></div>
+          <div class="loc-info">
+          <h3>해외공장(베트남 하노이)</h3>
+          <dl>
+            <dt>주소</dt><dd><span>Lot CN14, Bai Ba Industrial Cluster, Chi Tien Commune, Phu Tho Province.</span><button class="copy" data-copy="Lot CN14, Bai Ba Industrial Cluster, Chi Tien Commune, Phu Tho Province.">복사</button></dd>
+          </dl>
+          </div>
+        </article>
+      </div>
     </div>
     <footer class="site">
       <div class="f-logo"><img src="images/logo-white.png?v=20261124" alt="KYUNG WON" width="519" height="240"></div>
@@ -896,6 +923,7 @@ a.row:hover .thumb img{transform:scale(1.05)}
 <script src="js/news.js"></script>
 <script src="js/admin-link.js"></script>
 <script src="js/sock-reveal.js?v=20261126d"></script>
+<script src="js/location-tabs.js?v=20261130"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
