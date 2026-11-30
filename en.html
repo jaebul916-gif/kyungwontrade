@@ -192,6 +192,8 @@ header.site.scrolled{border-color:var(--line)}
 .h-strip[data-i="2"] .h-strip-in{filter:grayscale(.3)}
 .h-strip[data-i="3"] .h-strip-in{filter:none}
 .h-strip.on .h-strip-in{filter:none;transform:scale(1)}
+/* 모바일·터치: 선택(가운데·탭)한 연대만 컬러, 나머지는 모두 흑백 */
+@media (max-width:1023px),(hover:none){.h-bg .h-strip[data-i] .h-strip-in{filter:grayscale(1) brightness(.85)}.h-bg .h-strip.on[data-i] .h-strip-in{filter:none}}
 .h-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(25,27,34,.5) 0%,rgba(25,27,34,.24) 18%,rgba(25,27,34,.5) 34%,rgba(25,27,34,.84) 56%,rgba(25,27,34,.92) 100%)}
 @media (max-width:1023px){.h-bg::after{background:linear-gradient(180deg,rgba(25,27,34,.6) 0%,rgba(25,27,34,.62) 20%,rgba(25,27,34,.74) 100%)}}
 .history>.wrap,.history .h-pin{position:relative;z-index:2}
