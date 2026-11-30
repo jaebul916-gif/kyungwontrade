@@ -526,11 +526,11 @@ a.row:hover .thumb img{transform:scale(1.05)}
 @media (max-width:760px){.certs{grid-template-columns:1fr;gap:12px;margin-top:44px;padding-top:32px}.cert-logo{aspect-ratio:16/9}}
 
 /* ===== 공장 사진 슬라이드 — 일시정지/재생 ===== */
-.g-btns .g-pause{width:auto;height:44px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;font-family:var(--f-body);font-size:13px;font-weight:600;letter-spacing:-.01em;color:var(--ink);border:1px solid var(--line);background:none;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
-.g-btns .g-pause:hover{background:var(--indigo);color:#fff;border-color:var(--indigo)}
-.g-btns .g-pause[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.g-btns .g-pause .ico{font-size:11px;line-height:1;letter-spacing:0}
-@media (max-width:560px){.g-btns .g-pause{height:40px;padding:0 13px;font-size:12px}}
+.g-btns .g-pause{display:grid;place-items:center;padding:0}
+.g-btns .g-pause svg{display:block;width:14px;height:14px;fill:currentColor}
+.g-btns .g-pause .i-play{display:none}
+.g-btns .g-pause[aria-pressed="true"] .i-pause{display:none}
+.g-btns .g-pause[aria-pressed="true"] .i-play{display:block}
 </style>
 </head>
 <body>
@@ -906,7 +906,7 @@ a.row:hover .thumb img{transform:scale(1.05)}
     <p class="lead">경원상사는 WRAP 인증을 완료한 자체 공장을 통해, 편직-봉조-가공-포장-검사에 이르는 5단계의 공정을 한 곳에서 진행하고 있습니다.<br>이러한 효율적인 프로세스로 높은 생산성을 가지며, 고객만족을 극대화하고 있습니다.</p>
     <div class="gallery" data-photos="images/factory-kr-01.jpg,images/factory-kr-02.jpg,images/factory-kr-03.jpg,images/factory-kr-04.jpg,images/factory-kr-05.jpg,images/factory-kr-06.jpg,images/factory-kr-07.jpg,images/factory-kr-08.jpg,images/factory-kr-09.jpg,images/factory-kr-10.jpg,images/factory-kr-11.jpg,images/factory-kr-12.jpg,images/factory-kr-13.jpg,images/factory-kr-14.jpg,images/factory-kr-15.jpg,images/factory-kr-16.jpg,images/factory-kr-17.jpg,images/factory-kr-18.jpg,images/factory-kr-19.jpg,images/factory-kr-20.jpg,images/factory-kr-21.jpg,images/factory-kr-22.jpg" data-alt="경원상사 국내공장 사진">
       <div class="g-track"></div>
-      <div class="g-ui"><span class="g-count"></span><div class="g-btns"><button class="g-pause" type="button" aria-pressed="false" data-pause="일시정지" data-play="재생" title="일시정지"><span class="ico">❙❙</span><span class="txt">일시정지</span></button><button class="g-prev" aria-label="이전 사진">←</button><button class="g-next" aria-label="다음 사진">→</button></div></div>
+      <div class="g-ui"><span class="g-count"></span><div class="g-btns"><button class="g-pause" type="button" aria-label="일시정지" aria-pressed="false" data-pause="일시정지" data-play="재생" title="일시정지"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="4" y="2.6" width="2.7" height="10.8" rx="1"/><rect x="9.3" y="2.6" width="2.7" height="10.8" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.2 2.5v11a.6.6 0 0 0 .92.51l8.2-5.5a.6.6 0 0 0 0-1.01l-8.2-5.5a.6.6 0 0 0-.92.5Z"/></svg></button><button class="g-prev" aria-label="이전 사진">←</button><button class="g-next" aria-label="다음 사진">→</button></div></div>
     </div>
     <div class="cap">
       <div class="cap-total"><div class="k">TOTAL · 생산 능력</div><div class="v"><span id="captotal">5,000,000</span><small>PRS/MONTH</small></div><div class="m">수량 804</div></div>
@@ -923,7 +923,7 @@ a.row:hover .thumb img{transform:scale(1.05)}
     <h2 id="fo-t">해외공장</h2>
     <div class="gallery" data-photos="images/factory-ov-01.jpg,images/factory-ov-02.jpg,images/factory-ov-03.jpg,images/factory-ov-04.jpg,images/factory-ov-05.jpg,images/factory-ov-06.jpg,images/factory-ov-07.jpg,images/factory-ov-08.jpg" data-alt="경원상사 해외공장 사진">
       <div class="g-track"></div>
-      <div class="g-ui"><span class="g-count"></span><div class="g-btns"><button class="g-pause" type="button" aria-pressed="false" data-pause="일시정지" data-play="재생" title="일시정지"><span class="ico">❙❙</span><span class="txt">일시정지</span></button><button class="g-prev" aria-label="이전 사진">←</button><button class="g-next" aria-label="다음 사진">→</button></div></div>
+      <div class="g-ui"><span class="g-count"></span><div class="g-btns"><button class="g-pause" type="button" aria-label="일시정지" aria-pressed="false" data-pause="일시정지" data-play="재생" title="일시정지"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="4" y="2.6" width="2.7" height="10.8" rx="1"/><rect x="9.3" y="2.6" width="2.7" height="10.8" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.2 2.5v11a.6.6 0 0 0 .92.51l8.2-5.5a.6.6 0 0 0 0-1.01l-8.2-5.5a.6.6 0 0 0-.92.5Z"/></svg></button><button class="g-prev" aria-label="이전 사진">←</button><button class="g-next" aria-label="다음 사진">→</button></div></div>
     </div>
     <div class="cap">
       <div class="cap-total"><div class="k">TOTAL · 생산 능력</div><div class="v"><span id="captotal-ov">1,580,000</span><small>PRS/MONTH</small></div><div class="m">수량 200</div></div>
@@ -1142,7 +1142,7 @@ document.querySelectorAll('.gallery').forEach(g=>{
   new IntersectionObserver(es=>es.forEach(e=>seen=e.isIntersecting)).observe(g);
   const play=()=>{if(timer)return;timer=setInterval(()=>{if(!hover&&seen&&!document.hidden)go(gi===slides.length-1?0:gi+1)},4000)};
   const pause=()=>{if(timer){clearInterval(timer);timer=null}};
-  const sync=()=>{if(!pauseB)return;const t=pauseB.querySelector('.txt'),i=pauseB.querySelector('.ico');t.textContent=playing?pauseB.dataset.pause:pauseB.dataset.play;i.textContent=playing?'\u2759\u2759':'\u25B6';pauseB.setAttribute('aria-pressed',String(!playing));pauseB.title=t.textContent};
+  const sync=()=>{if(!pauseB)return;const l=playing?pauseB.dataset.pause:pauseB.dataset.play;pauseB.setAttribute('aria-pressed',String(!playing));pauseB.setAttribute('aria-label',l);pauseB.title=l};
   if(pauseB){pauseB.addEventListener('click',()=>{playing=!playing;playing?play():pause();sync()});sync()}
   play();
  }else if(pauseB){pauseB.hidden=true}
