@@ -177,9 +177,17 @@ header.site.scrolled{border-color:var(--line)}
 @media (max-width:760px){.tri-grid{grid-template-columns:1fr}.vm:nth-child(n){margin-top:0}.tri svg.lines{display:none}.vm{flex-direction:row;align-items:center}.orb{width:110px}.vision-band{aspect-ratio:4/3}}
 
 /* ---------- 연혁 ---------- */
-.history{background:var(--indigo-deep);color:var(--on-indigo);padding-block:clamp(80px,10vw,140px) 0;overflow:hidden}
+.history{position:relative;background:var(--indigo-deep);color:var(--on-indigo);padding-block:clamp(80px,10vw,140px) 0;overflow:hidden}
 .history .eyebrow{color:color-mix(in srgb,var(--on-indigo) 70%,transparent)}
 .history .lead{color:color-mix(in srgb,var(--on-indigo) 78%,transparent);max-width:none}
+.h-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--indigo-deep)}
+.h-bg-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
+.h-bg-slide.on{opacity:.22}
+.h-bg-slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%;filter:grayscale(100%) contrast(1.06) brightness(.95);transform:scale(1);transition:transform 7.5s ease-out}
+.h-bg-slide.on img{transform:scale(1.07)}
+.h-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,28,79,.62) 0%,rgba(20,28,79,.3) 38%,rgba(20,28,79,.4) 72%,rgba(20,28,79,.74) 100%),radial-gradient(115% 85% at 50% 42%,rgba(20,28,79,0) 0%,rgba(20,28,79,.36) 58%,rgba(20,28,79,.8) 100%)}
+.history>.wrap,.history .h-pin{position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){.h-bg-slide{transition:none}.h-bg-slide img{transition:none;transform:none}}
 .h-pin{overflow:hidden;margin-top:56px}
 .h-track{display:flex;gap:clamp(20px,3vw,40px);padding-left:var(--gut);padding-right:var(--gut-r);padding-bottom:clamp(60px,8vw,120px);width:max-content;align-items:flex-start}
 .era{width:min(82vw,420px);flex:none}
@@ -657,6 +665,13 @@ a.row:hover .thumb img{transform:scale(1.05)}
 
 <!-- History -->
 <section class="history" id="history" aria-labelledby="hi-t">
+  <div class="h-bg" aria-hidden="true">
+    <div class="h-bg-slide"><img src="images/factory-kr-01.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
+    <div class="h-bg-slide"><img src="images/factory-kr-08.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
+    <div class="h-bg-slide"><img src="images/factory-kr-19.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
+    <div class="h-bg-slide"><img src="images/factory-ov-07.jpg" alt="" width="1920" height="1081" loading="lazy" decoding="async"></div>
+    <div class="h-bg-slide"><img src="images/factory-kr-22.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
+  </div>
   <div class="wrap"><div class="wrap-inner">
     <h2 id="hi-t">History</h2>
     <p class="lead" style="margin-top:20px">Since its foundation in 1995, Kyungwon Corporation has established itself as a textile company covering the world, built on the technology of its own factories and a spirit of challenge that does not fear change.</p>
@@ -1115,6 +1130,20 @@ function drawEra(cv){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRa
  const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,`hsl(${H} ${S}% 22%)`);g.addColorStop(1,`hsl(${(H+30)%360} ${S}% 40%)`);x.fillStyle=g;x.fillRect(0,0,w,h);
  x.lineWidth=1.2;for(let k=0;k<n;k++){x.strokeStyle=`hsla(${(H+k*3)%360} 80% 80% / ${.08+.012*k})`;x.beginPath();for(let t=0;t<=w;t+=8){const y=h*.15+k*(h*.7/n)+Math.sin(t*.02+k*.4+I)*10*(1+I*.3);t?x.lineTo(t,y):x.moveTo(t,y)}x.stroke()}
  x.fillStyle='rgba(0,0,0,.25)';x.fillRect(0,h*.55,w,h*.45);}
+
+/* 연혁: 은은한 흑백 사진 슬라이드 배경 */
+(function(){
+ const bg=document.querySelector('.history .h-bg');if(!bg)return;
+ const slides=[].slice.call(bg.querySelectorAll('.h-bg-slide'));if(slides.length<2)return;
+ const hbReduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let hbI=0,hbTimer=null;
+ function hbShow(n){slides[hbI].classList.remove('on');hbI=n;slides[hbI].classList.add('on')}
+ function hbStart(){if(hbTimer||hbReduce.matches)return;hbTimer=setInterval(function(){hbShow((hbI+1)%slides.length)},5500)}
+ function hbStop(){if(hbTimer){clearInterval(hbTimer);hbTimer=null}}
+ hbShow(0);
+ new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?hbStart():hbStop()})},{threshold:.01}).observe(bg);
+ if(hbReduce.addEventListener)hbReduce.addEventListener('change',function(){hbStop();hbReduce.matches?hbShow(0):hbStart()});
+})();
 
 
 /* 인증 마크 카드: 클릭하면 설명 모달 */
