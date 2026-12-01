@@ -1181,11 +1181,11 @@ track.innerHTML=eras.map((r,i)=>`<article class="era"><div class="era-head"><div
  addEventListener('scroll',onScroll,{passive:true});
  eraEls.forEach(function(e,i){e.addEventListener('click',function(){if(canHover.matches)return;tapLock=Date.now()+700;focusEra(i)})});
  if(canHover.addEventListener)canHover.addEventListener('change',function(){focusEra(null);onScroll()});
- /* 사진 교대(기존 6장, 12초 간격·3초 전환) — 화면 근처에 올 때만 로드·재생 */
+ /* 사진 교대(기존 6장, 10초 간격·3초 전환) — 화면 근처에 올 때만 로드·재생 */
  let loaded=false,hbI=0,hbTimer=null;
  function load(){if(loaded)return;loaded=true;layers.forEach(function(l){l.style.backgroundImage='url("'+l.dataset.src+'")'})}
  function hbShow(n){hbI=n;layers.forEach(function(l,k){l.classList.toggle('on',k%photos.length===n)})}
- function hbStart(){if(hbTimer||hbReduce.matches||photos.length<2)return;hbTimer=setInterval(function(){hbShow((hbI+1)%photos.length)},12000)}
+ function hbStart(){if(hbTimer||hbReduce.matches||photos.length<2)return;hbTimer=setInterval(function(){hbShow((hbI+1)%photos.length)},10000)}
  function hbStop(){if(hbTimer){clearInterval(hbTimer);hbTimer=null}}
  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load();hbStart()}else hbStop()})},{rootMargin:'600px 0px'}).observe(sec);
  if(hbReduce.addEventListener)hbReduce.addEventListener('change',function(){hbStop();hbReduce.matches?hbShow(0):hbStart()});
