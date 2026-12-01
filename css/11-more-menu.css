@@ -1,0 +1,6 @@
+/* ---------- 미수집 메뉴 ---------- */
+.more{padding-block:clamp(60px,8vw,110px);border-top:1px solid var(--line)}
+.more-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.more-card{background:var(--paper-2);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0;scroll-margin-top:120px}
+.more-card b{font-family:var(--f-display);font-size:28px;font-weight:800}
+@media (max-width:900px){.more-grid{grid-template-columns:repeat(2,1fr)}}

@@ -2,8 +2,16 @@
 
 (주)경원상사 홈페이지 리디자인. 빌드 과정 없는 정적 사이트(HTML/CSS/JS)입니다.
 
-- `index.html`: 사이트 전체 (스크롤 애니메이션은 GSAP, Lenis를 CDN으로 불러옵니다)
+- `index.html` / `en.html`: 국문·영문 페이지의 HTML 본문 (스크롤 애니메이션은 GSAP, Lenis를 CDN으로 불러옵니다)
+- `css/`: 스타일을 섹션·기능별로 나눈 파일 (국·영문 공용). 번호 순서대로 불러오니 순서를 바꾸지 마세요.
+  - 예: `08-history.css` 연혁, `12-location-footer.css` 찾아오시는 길·푸터, `17-cert-cards.css` 인증 마크 카드
+- `js/site/`: 사이트 기능별 스크립트
+  - `text-ko.js` / `text-en.js`: 생산제품·부서·연혁 문구 (국문·영문, 연혁 내용 수정은 여기서)
+  - `core.js` 공통 도우미, `products.js` 생산제품, `org-chart.js` 조직도, `history.js` 연혁, `cert-dialog.js`·`cert-tilt.js` 인증, `factory.js` 공장 사진·설비 표, `header-menu.js` 메뉴·주소 복사, `cursor.js` 커서, `canvas.js` 배경 캔버스·영상, `scroll.js` 스크롤 동작, `animations.js` GSAP 애니메이션
+- `js/`: 뉴스(Supabase), 관리자 버튼, 양말 리빌, 찾아오시는 길 탭
 - `images/`: 대표 사진, 서명, 인증서 이미지
+
+CSS·JS 파일을 고친 뒤에는 `index.html`·`en.html`의 `?v=` 값을 바꿔야 방문자 브라우저에 바로 반영됩니다.
 
 모든 경로가 상대 경로라 GitHub Pages의 `/kyungwontrade/` 경로에서도 그대로 동작합니다.
 GitHub Pages: Settings → Pages → Branch `main` / `(root)` 선택.

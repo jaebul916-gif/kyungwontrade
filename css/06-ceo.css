@@ -1,0 +1,19 @@
+/* ---------- CEO ---------- */
+.ceo{background:var(--paper-2);padding-block:clamp(80px,10vw,150px);overflow:hidden}
+.ceo-grid{display:grid;grid-template-columns:1.15fr .85fr;column-gap:clamp(32px,5vw,80px);align-items:start}
+.ceo-grid > *{min-width:0}
+.ceo-body{grid-column:1/-1;display:grid;grid-template-columns:1.15fr .85fr;column-gap:clamp(32px,5vw,80px);margin-top:36px}
+.ceo-body > *{min-width:0}
+.ceo blockquote{margin:28px 0 0;font-family:var(--f-display);font-size:clamp(28px,3.6vw,54px);line-height:1.2;font-weight:700;letter-spacing:-.03em}
+.ceo blockquote em{font-style:normal;color:var(--indigo)}
+.ceo .letter{margin-top:36px;font-size:16px;color:var(--ink-soft);line-height:2}
+.ceo .letter span,.ceo .letter p{display:block;margin:0}
+.ceo .letter p+p{margin-top:.9em}
+.ceo .sign{margin-top:36px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ceo .sign strong{font-size:17px}
+.ceo .sign img{height:44px;width:auto}
+.ceo-body .letter{margin-top:0}
+.ceo-photo{position:relative;border-radius:28px;overflow:hidden;max-width:100%;background:#c9ced6;margin:0;grid-column:2;grid-row:1/span 2;height:100%}
+.ceo-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
+@media (max-width:1149px){.ceo-photo{height:auto;aspect-ratio:4/5;align-self:end}}
+@media (max-width:860px){.ceo-grid{display:flex;flex-direction:column;row-gap:0}.ceo-head,.ceo-body{display:contents}.ceo-head>*{min-width:0}.ceo .eyebrow{order:-3}.ceo h2{order:-2}.ceo .letter{margin-top:36px}.ceo-photo{order:-1;height:auto;aspect-ratio:2048/1366;align-self:auto;max-width:440px;margin:clamp(20px,5vw,32px) 0 0}}
