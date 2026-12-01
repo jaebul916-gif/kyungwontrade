@@ -1,0 +1,42 @@
+/* ---------- 연혁 ---------- */
+.history{position:relative;background:var(--charcoal);color:var(--on-charcoal);padding-block:clamp(80px,10vw,140px) 0;overflow:hidden}
+.history .eyebrow{color:rgba(244,245,247,.7)}
+.history .lead{color:rgba(244,245,247,.74);max-width:none}
+.h-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--charcoal)}
+/* 연대별 4분할 배경: 같은 공장 사진을 연도 칸에 맞춰 4조각으로 나누고 과거→현재로 흑백→컬러 */
+.h-strip{position:absolute;top:0;bottom:0;left:0;width:100%;overflow:hidden}
+.h-strip-in{position:absolute;top:0;bottom:0;left:0;width:100%;transform:scale(1.04);transform-origin:50% 45%;transition:filter .8s ease,transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.h-ph{position:absolute;inset:0;background-size:cover;background-position:50% 45%;background-repeat:no-repeat;opacity:0;transition:opacity 3s ease}
+.h-ph.on{opacity:1}
+.h-strip[data-i="0"] .h-strip-in{filter:grayscale(1) brightness(.85)}
+.h-strip[data-i="1"] .h-strip-in{filter:grayscale(.7) sepia(.25) brightness(.9)}
+.h-strip[data-i="2"] .h-strip-in{filter:grayscale(.3)}
+.h-strip[data-i="3"] .h-strip-in{filter:none}
+.h-strip.on .h-strip-in{filter:none;transform:scale(1)}
+/* 선택(PC 호버·모바일 가운데·탭)한 연대만 컬러, 나머지는 모두 흑백 */
+.h-bg .h-strip[data-i] .h-strip-in{filter:grayscale(1) brightness(.85)}.h-bg .h-strip.on[data-i] .h-strip-in{filter:none}
+.h-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(25,27,34,.5) 0%,rgba(25,27,34,.24) 18%,rgba(25,27,34,.5) 34%,rgba(25,27,34,.84) 56%,rgba(25,27,34,.92) 100%)}
+@media (max-width:1023px){.h-bg::after{background:linear-gradient(180deg,rgba(25,27,34,.6) 0%,rgba(25,27,34,.62) 20%,rgba(25,27,34,.74) 100%)}}
+.history>.wrap,.history .h-pin{position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){.h-ph,.h-strip-in{transition:none}.h-strip-in,.h-strip.on .h-strip-in{transform:none}}
+.h-pin{overflow:hidden;margin-top:56px}
+.h-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,40px);max-width:1440px;margin-inline:auto;padding-left:calc(var(--gut) + clamp(0px,3vw,48px));padding-right:calc(var(--gut-r) + clamp(0px,3vw,48px));padding-bottom:clamp(60px,8vw,120px);align-items:start}
+.era{min-width:0;transition:opacity .4s ease}
+.h-track.dim .era{opacity:.55}.h-track.dim .era.on{opacity:1}
+@media (hover:none),(pointer:coarse){.era{cursor:pointer;-webkit-tap-highlight-color:transparent}}
+/* 클래식 에디토리얼: 박스 없이 굵은 가로선 + 큰 연도 타이포 */
+.era-head{--era-line:rgba(244,245,247,.78);--era-label:rgba(244,245,247,.62);--era-ink:#f4f5f7;position:relative;display:flex;flex-direction:column;padding:20px 0 22px;border-bottom:1px solid rgba(255,255,255,.16)}
+.era-head::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--era-line)}
+.era-top{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:11px;line-height:1;letter-spacing:.18em;text-transform:uppercase;color:var(--era-label)}
+.era-no{color:var(--era-label);font-weight:500;font-variant-numeric:tabular-nums}
+.era-rule{flex:0 0 auto;width:30px;height:1px;background:linear-gradient(90deg,var(--era-label),rgba(255,255,255,.06))}
+.era-tag{color:var(--era-label);opacity:.88}
+.era-head .yr{margin-top:14px;font-family:var(--f-body);font-style:normal;font-weight:700;font-size:clamp(50px,5.4vw,72px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--era-ink)}
+.era-head .tt{margin-top:10px;font-size:15px;letter-spacing:.01em;color:rgba(244,245,247,.74)}
+.events{list-style:none;margin:20px 0 0;padding:0}
+.events li{display:grid;grid-template-columns:86px 1fr;gap:12px;padding-block:14px;border-bottom:1px dashed rgba(255,255,255,.12);min-width:0}
+.events time{font-family:var(--f-mono);font-size:15px;color:rgba(244,245,247,.74);font-variant-numeric:tabular-nums}
+.events span{font-size:15px;line-height:1.55}
+@media (min-width:1024px) and (max-width:1279px){.events li{grid-template-columns:72px 1fr;gap:10px}.events time,.events span{font-size:14px}}
+@media (max-width:1023px){.h-track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.h-track{grid-template-columns:1fr}}

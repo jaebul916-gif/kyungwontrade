@@ -1,0 +1,20 @@
+/* ---------- 비전 ---------- */
+.vision{padding-block:clamp(80px,10vw,150px)}
+.vision .lead{margin-top:24px}
+.tri{position:relative;margin-top:56px;max-width:1100px;margin-inline:auto}
+.tri svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tri svg.lines path{fill:none;stroke:var(--indigo);stroke-width:1.5;stroke-dasharray:6 6;opacity:.6}
+.tri-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
+.vm{display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-width:0}
+.vm:nth-child(2){margin-top:120px}
+.vm:nth-child(3){margin-top:40px}
+.orb{width:clamp(120px,13vw,170px);aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(from var(--a,0deg),var(--indigo-deep),var(--indigo),var(--sky),var(--indigo-deep));animation:spin 8s linear infinite;flex:none}
+.orb::before{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--paper);box-shadow:inset 0 -6px 18px rgba(0,0,0,.08)}
+.orb b{position:relative;font-family:var(--f-display);font-style:italic;font-weight:800;font-size:clamp(16px,1.6vw,22px);letter-spacing:.02em}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.vm p{font-size:17px;line-height:1.7}
+.vision-band{margin-top:clamp(60px,8vw,100px);border-radius:28px;overflow:hidden;position:relative;aspect-ratio:21/8;max-width:100%;background:#1c2431}
+.vision-band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vision-caption{margin-top:clamp(18px,2.4vw,28px);text-align:center;font-family:var(--f-display);font-size:clamp(18px,2.1vw,28px);font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+@media (max-width:760px){.tri-grid{grid-template-columns:1fr}.vm:nth-child(n){margin-top:0}.tri svg.lines{display:none}.vm{flex-direction:row;align-items:center}.orb{width:110px}.vision-band{aspect-ratio:4/3}}
