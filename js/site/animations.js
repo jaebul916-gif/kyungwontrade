@@ -13,10 +13,8 @@ if(hasGsap&&!reduce){
  gsap.from('.ceo .sign img',{clipPath:'inset(0 100% 0 0)',duration:1.8,ease:'power2.inOut',scrollTrigger:{trigger:'.ceo .sign',start:'top 92%'}});
  gsap.from('.vm',{y:60,duration:1,ease:'expo.out',stagger:.15,immediateRender:false,scrollTrigger:{trigger:'#tri',start:'top 80%'}});
  gsap.fromTo('#triPath',{strokeDashoffset:1200},{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'#tri',start:'top 80%',end:'bottom 50%',scrub:true}});
- gsap.fromTo('.vision-band',{clipPath:'inset(12% 8% 12% 8% round 28px)'},{clipPath:'inset(0% 0% 0% 0% round 28px)',ease:'none',scrollTrigger:{trigger:'.vision-band',start:'top bottom',end:'center center',scrub:true}});
  gsap.from('.wrap-feature .doc',{rotateY:-25,x:-60,duration:1.3,ease:'expo.out',immediateRender:false,scrollTrigger:{trigger:'.wrap-feature',start:'top 80%'}});
  gsap.from('.docs figure',{y:90,rotate:i=>[-5,2,6][i],duration:1.2,ease:'expo.out',stagger:.12,immediateRender:false,scrollTrigger:{trigger:'.docs',start:'top 85%'}});
- gsap.utils.toArray('.g-track').forEach(t=>gsap.from(t,{clipPath:'inset(10% 6% 10% 6% round 28px)',duration:1.4,ease:'expo.out',immediateRender:false,scrollTrigger:{trigger:t,start:'top 85%'}}));
  document.querySelectorAll('.cap-table').forEach(t=>{
   gsap.from(t.querySelectorAll('.bar'),{scaleX:0,duration:1.2,ease:'expo.out',stagger:.06,immediateRender:false,scrollTrigger:{trigger:t,start:'top 85%'}});
   gsap.from(t.querySelectorAll('tbody tr'),{x:24,duration:.8,ease:'power3.out',stagger:.05,immediateRender:false,scrollTrigger:{trigger:t,start:'top 85%'}});
