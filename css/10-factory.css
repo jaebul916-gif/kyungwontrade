@@ -1,13 +1,14 @@
 /* ---------- FACTORY 국내공장 ---------- */
-.factory{padding-block:clamp(80px,10vw,150px);background:var(--paper)}
+.factory{padding-block:clamp(80px,10vw,150px);background:var(--paper);overflow-x:clip}
 .factory .subnav-f{display:flex;gap:6px;margin-top:4px}
 .factory .subnav-f a,.factory .subnav-f span{padding:6px 14px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:-.01em;text-decoration:none;border:1px solid var(--line)}
 .factory .subnav-f .on{background:var(--indigo);color:#fff;border-color:var(--indigo);font-weight:700}
 .factory .lead{margin-top:24px}
 .gallery{position:relative;margin-top:48px}
-.g-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:28px}
+.g-track{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:0;width:100vw;margin-left:calc(50% - 50vw)}
 .g-track::-webkit-scrollbar{display:none}
-.g-slide{flex:0 0 100%;scroll-snap-align:center;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:16/9;max-width:100%;background:var(--paper-2)}
+.g-slide{flex:0 0 100%;scroll-snap-align:center;margin:0;border-radius:0;overflow:hidden;aspect-ratio:16/9;max-width:100%;background:var(--paper-2)}
+@media (min-width:900px){.g-slide{max-height:75vh}}
 .g-slide img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
 .g-slide.in img{transform:scale(1)}
 .g-ui{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:16px}
