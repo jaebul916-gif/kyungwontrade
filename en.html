@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 언어 감지: ?lang=ko → index.html 저장·이동, ?lang=en → 저장만. 영문 URL을 직접 열면 자동 한글 리다이렉트 없음(봇/미리보기도 리다이렉트 안 함) -->
+<script>
+(function () {
+  try {
+    if (/bot|crawl|spider|slurp|yeti|daum|naver|google|bing|duckduckgo|baidu|yandex|facebookexternalhit|kakaotalk|twitterbot|linkedinbot|preview/i.test(navigator.userAgent || '')) return;
+    var q = /[?&]lang=(ko|en)(?:&|$)/i.exec(location.search);
+    if (!q) return;
+    var v = q[1].toLowerCase();
+    try { localStorage.setItem('kw_lang', v); } catch (e) {}
+    if (v === 'ko') location.replace('index.html' + (location.hash || ''));
+  } catch (e) {}
+})();
+</script>
 <meta name="description" content="Kyungwon Corporation — OEM and ODM manufacturer of socks, leggings, tights and stockings since 1995">
 <title>Kyungwon Corporation KYUNG WON</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -43,7 +56,7 @@
       <li><a href="#rnd" data-sec="rnd">R&amp;D</a></li>
       <li><a href="#factory" data-sec="factory">FACTORY</a></li>
       <li><a href="#press" data-sec="press">PRESS</a></li>
-      <li class="lang"><a href="index.html" hreflang="ko">한국어</a></li>
+      <li class="lang"><a href="index.html" hreflang="ko" onclick="try{localStorage.setItem('kw_lang','ko')}catch(e){}">한국어</a></li>
     </ul>
     <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu">
       <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 1h18M0 11h18" stroke="currentColor" stroke-width="1.6"/></svg>
